@@ -32,3 +32,10 @@ google-services.json
 # Android Profiling
 *.hprof
 /keystoreReal.properties
+
+# Local signing credentials (CI uses GitHub secrets)
+keystore.properties
+
+# Release outputs
+*.aab
+app/release/
