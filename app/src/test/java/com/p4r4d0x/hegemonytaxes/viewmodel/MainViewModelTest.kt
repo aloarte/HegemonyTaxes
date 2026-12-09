@@ -23,7 +23,6 @@ import io.mockk.impl.annotations.MockK
 import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runBlockingTest
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Rule
@@ -51,7 +50,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN repository policies WHEN state collected THEN state updated with fetched policies and taxes`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             every { policiesRepository.fetchPolicies() } returns policies
             mockGetTaxes(1, 4, PolicyState.A)
@@ -73,7 +72,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN initial policies fetched WHEN reset policies action triggered THEN policies fetched again`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             viewModel.state.first()
@@ -87,7 +86,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN initial policies not fetched WHEN fetch policies action triggered THEN policies fetched once`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
 
@@ -101,7 +100,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN initial policies WHEN update policy action triggered THEN policy updated and taxes recalculated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             viewModel.state.first()
@@ -118,7 +117,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN initial policies WHEN update policy action with unknown policy triggered THEN policies state unchanged`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             val initialPolicies = viewModel.state.first().policies
@@ -133,7 +132,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN working class role inputs WHEN calculate taxes action triggered THEN result taxes and selection updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             viewModel.state.first()
@@ -153,7 +152,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN calculated taxes result WHEN clear taxes action triggered THEN result taxes reset`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             viewModel.state.first()
@@ -171,7 +170,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN capitalist class inputs WHEN update selection action triggered THEN capitalist class selection updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             val selection = CapitalistClassInputs(companies = 5, profit = 200)
@@ -185,7 +184,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN middle class inputs WHEN update selection action triggered THEN middle class selection updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             val selection = MiddleClassInputs(ownCompanies = 2, externalCompaniesWithWorkers = 4)
@@ -199,7 +198,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN state class inputs WHEN update selection action triggered THEN state class selection updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             val selection = StateClassInputs(
@@ -219,7 +218,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN working class inputs WHEN update selection action triggered THEN working class selection updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
             val selection = WorkingClassInputs(population = 10)
@@ -233,7 +232,7 @@ class MainViewModelTest {
 
     @Test
     fun `GIVEN initial state WHEN update title visibility action triggered THEN display title state updated`() =
-        coroutinesTestRule.runBlockingTest {
+        coroutinesTestRule.runTest {
             // GIVEN
             mockAndCallFetchPolicies()
 
