@@ -39,3 +39,4 @@ keystore.properties
 # Release outputs
 *.aab
 app/release/
+/hegemonytaxesci-62cbc6ae5f5e.json
