@@ -1,4 +1,6 @@
 pluginManagement {
+    // Project convention plugins (release signing and versioning)
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()

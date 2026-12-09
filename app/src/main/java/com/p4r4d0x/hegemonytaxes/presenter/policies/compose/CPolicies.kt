@@ -9,21 +9,22 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -83,27 +84,56 @@ fun PolicySlider(
     policyData: PolicyData,
     onPolicySelected: (PolicyData) -> Unit,
 ) {
-    var sliderPosition by remember(policyData.state) {
-        mutableStateOf(PolicyState.fromState(policyData.state))
+    val sliderState = remember {
+        SliderState(
+            value = PolicyState.fromState(policyData.state),
+            steps = 1,
+            trackRange = 1f..3f
+        )
     }
+    sliderState.value = PolicyState.fromState(policyData.state)
+    val colors = SliderDefaults.colors(
+        thumbColor = DarkGrey,
+        activeTickColor = MidDarkGrey,
+        activeTrackColor = DarkGrey,
+        inactiveTickColor = DarkGrey,
+        inactiveTrackColor = MidDarkGrey
+    )
     Slider(
-        value = sliderPosition,
+        state = sliderState,
         onValueChange = { newPolicyValue ->
-            sliderPosition = newPolicyValue
+            sliderState.value = newPolicyValue
             onPolicySelected(policyData.copy(state = PolicyState.getState(newPolicyValue)))
         },
-        colors = SliderDefaults.colors(
-            thumbColor = DarkGrey,
-            activeTickColor = MidDarkGrey,
-            activeTrackColor = DarkGrey,
-            inactiveTickColor = DarkGrey,
-            inactiveTrackColor = MidDarkGrey
-        ),
-        valueRange = 1f..3f,
-        steps = 1,
-        modifier = Modifier.padding(horizontal = 20.dp)
+        colors = colors,
+        modifier = Modifier.padding(horizontal = 20.dp),
+        thumb = {
+            Box(
+                Modifier
+                    .size(SliderThumbSize)
+                    .shadow(elevation = 1.dp, shape = CircleShape)
+                    .background(DarkGrey, CircleShape)
+            )
+        },
+        track = { state ->
+            SliderDefaults.Track(
+                sliderState = state,
+                modifier = Modifier.height(SliderTrackHeight),
+                colors = colors,
+                drawStopIndicator = null,
+                drawTick = { offset, color ->
+                    drawCircle(color = color, radius = SliderTickRadius.toPx(), center = offset)
+                },
+                thumbTrackGapSize = 0.dp,
+                trackInsideCornerSize = 0.dp
+            )
+        }
     )
 }
+
+private val SliderThumbSize = 20.dp
+private val SliderTrackHeight = 4.dp
+private val SliderTickRadius = 1.dp
 
 @Composable
 fun PolicyNumber(number: Int) {
