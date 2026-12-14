@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.policies.compose
+package com.p4r4d0x.hegemonytaxes.presenter.features.policies.compose
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

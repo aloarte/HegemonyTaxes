@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.welcome
+package com.p4r4d0x.hegemonytaxes.presenter.features.welcome
 
 import android.content.SharedPreferences
 import androidx.compose.foundation.Image
@@ -23,14 +23,13 @@ import com.p4r4d0x.hegemonytaxes.R
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.common.HegemonyButton
 import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
-import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.PREFERENCE_WELCOME
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import androidx.compose.ui.tooling.preview.Preview
-import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import android.content.Context
 import androidx.compose.ui.platform.LocalContext
 

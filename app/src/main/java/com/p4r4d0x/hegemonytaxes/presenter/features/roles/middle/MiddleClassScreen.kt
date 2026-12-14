@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.roles
+package com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -16,30 +16,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.p4r4d0x.hegemonytaxes.R
 import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
-import com.p4r4d0x.hegemonytaxes.domain_data.model.MiddleClassInputs
 import com.p4r4d0x.hegemonytaxes.domain_data.model.MiddleClassTaxes
 import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.CAPITALIST_CLASS_MAX_COMPANIES
 import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.MIDDLE_CLASS_MAX_COMPANIES
 import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.STATE_MAX_COMPANIES
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
-import com.p4r4d0x.hegemonytaxes.presenter.common.HegemonyButton
-import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
 import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleTitleSection
-import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
+import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.CalculateIncomeAndEmploymentTaxesButton
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.IncomeAndEmploymentTaxesResult
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.MiddleClassTaxesDescription
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
-import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
-import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
-import androidx.compose.ui.tooling.preview.Preview
-import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun MiddleClassScreenScrollable(
@@ -104,96 +101,6 @@ fun MiddleClassScreenScrollable(
                 item { IncomeAndEmploymentTaxesResult(uiState) }
             }
         }
-    }
-}
-
-@Composable
-private fun MiddleClassTaxesDescription() {
-    MultiStyleText(
-        modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
-        textStyleList = listOf(
-            MultipleText(
-                stringResource(R.string.middle_class_screen_description_start),
-                false
-            ),
-            MultipleText(
-                (CAPITALIST_CLASS_MAX_COMPANIES + STATE_MAX_COMPANIES).toString(),
-                true
-            ),
-            MultipleText(
-                stringResource(R.string.middle_class_screen_max),
-                false
-            ),
-            MultipleText(
-                stringResource(R.string.middle_class_screen_and_your_companies),
-                false
-            ),
-            MultipleText(
-                MIDDLE_CLASS_MAX_COMPANIES.toString(),
-                true
-            ),
-            MultipleText(
-                stringResource(
-                    R.string.middle_class_screen_max
-                ),
-                false
-            )
-        ),
-        highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE),
-        regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
-    )
-}
-
-@Composable
-private fun CalculateIncomeAndEmploymentTaxesButton(
-    companiesWithWorkers: Int,
-    ownCompanies: Int,
-    onEventTriggered: (UiEvent) -> Unit
-) {
-    HegemonyButton(
-        modifier = Modifier.padding(horizontal = 20.dp),
-        text = stringResource(R.string.calculate_btn)
-    ) {
-        onEventTriggered(
-            UiEvent.CalculateTaxes(
-                MiddleClassInputs(
-                    externalCompaniesWithWorkers = companiesWithWorkers,
-                    ownCompanies = ownCompanies
-                )
-            )
-        )
-    }
-}
-
-@Composable
-private fun IncomeAndEmploymentTaxesResult(uiState: UiState) {
-    (uiState.resultTaxes as? MiddleClassTaxes)?.let { taxes ->
-        MultiStyleText(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
-            textStyleList = listOf(
-                MultipleText(
-                    stringResource(R.string.middle_class_screen_income_tax_calculated),
-                    false
-                ),
-                MultipleText("${taxes.incomeTaxResult}₳", true),
-                MultipleText(
-                    stringResource(R.string.middle_class_screen_while_employment_tax),
-                    false
-                ),
-                MultipleText("${taxes.employmentTaxResult}₳", true),
-                MultipleText(
-                    stringResource(R.string.middle_class_screen_total_of),
-                    false
-                ),
-                MultipleText("${taxes.totalTaxes}₳", true),
-                MultipleText(
-                    stringResource(R.string.middle_class_screen_remember_state_payment),
-                    false
-                )
-            ),
-            highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE),
-            regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
-        )
     }
 }
 

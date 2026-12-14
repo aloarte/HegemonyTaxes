@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.ui.data
+package com.p4r4d0x.hegemonytaxes.presenter.ui.model
 
 import androidx.compose.ui.graphics.Color
 
