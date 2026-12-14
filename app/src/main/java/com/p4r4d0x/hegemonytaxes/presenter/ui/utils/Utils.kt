@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.sp
 import com.p4r4d0x.hegemonytaxes.R
 import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
 import com.p4r4d0x.hegemonytaxes.domain_data.model.InputValidation
-import com.p4r4d0x.hegemonytaxes.presenter.ui.data.RoleUiData
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.RoleUiData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Blue
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Grey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LighterBlue
@@ -21,7 +21,6 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Red
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Yellow
-import java.util.Locale
 
 object Utils {
 

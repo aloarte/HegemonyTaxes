@@ -38,11 +38,12 @@ tasks.register('jacocoReport', JacocoReport) {
             '**/presenter/common/**',
             '**/presenter/navigation/**',
             '**/presenter/policies/**',
-            '**/presenter/roles/**',
+            '**/presenter/features/**',
             '**/presenter/welcome/**',
             '**/presenter/ui/theme/**',
-            '**/presenter/ui/data/**',
+            '**/presenter/ui/model/**',
             '**/presenter/ui/utils/**',
+            '**/presenter/ui/preview/**',
             '**/*Composable*.*',
             '**/*$composable*.*'
     ]

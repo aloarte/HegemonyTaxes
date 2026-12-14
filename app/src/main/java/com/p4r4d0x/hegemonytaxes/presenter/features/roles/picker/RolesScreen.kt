@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.roles
+package com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,13 +13,15 @@ import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleSection
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RolesDescription
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker.composables.RoleSection
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker.composables.RolesDescription
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 
@@ -78,4 +80,10 @@ fun RolesScreenScrollable(
             }
         }
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun RolesScreenPreview() {
+    RolesScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
 }

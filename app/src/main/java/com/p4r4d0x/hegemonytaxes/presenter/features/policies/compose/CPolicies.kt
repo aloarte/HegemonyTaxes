@@ -1,4 +1,4 @@
-package com.p4r4d0x.hegemonytaxes.presenter.policies.compose
+package com.p4r4d0x.hegemonytaxes.presenter.features.policies.compose
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,12 +27,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.p4r4d0x.hegemonytaxes.R
 import com.p4r4d0x.hegemonytaxes.domain_data.model.PolicyData
 import com.p4r4d0x.hegemonytaxes.domain_data.model.PolicyState
 import com.p4r4d0x.hegemonytaxes.domain_data.model.PolicyType
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.FiscalPolicy
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.ForeignTrade
@@ -43,6 +45,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Taxation
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WEEducation
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WEHealthcare
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.SLIDER_THUMB_SIZE
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.SLIDER_TICK_RADIUS
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.SLIDER_TRACK_HEIGHT
 import java.util.Locale
 
 fun getPolicyColor(policyType: PolicyType) = when (policyType) {
@@ -110,7 +115,7 @@ fun PolicySlider(
         thumb = {
             Box(
                 Modifier
-                    .size(SliderThumbSize)
+                    .size(SLIDER_THUMB_SIZE)
                     .shadow(elevation = 1.dp, shape = CircleShape)
                     .background(DarkGrey, CircleShape)
             )
@@ -118,11 +123,11 @@ fun PolicySlider(
         track = { state ->
             SliderDefaults.Track(
                 sliderState = state,
-                modifier = Modifier.height(SliderTrackHeight),
+                modifier = Modifier.height(SLIDER_TRACK_HEIGHT),
                 colors = colors,
                 drawStopIndicator = null,
                 drawTick = { offset, color ->
-                    drawCircle(color = color, radius = SliderTickRadius.toPx(), center = offset)
+                    drawCircle(color = color, radius = SLIDER_TICK_RADIUS.toPx(), center = offset)
                 },
                 thumbTrackGapSize = 0.dp,
                 trackInsideCornerSize = 0.dp
@@ -130,10 +135,6 @@ fun PolicySlider(
         }
     )
 }
-
-private val SliderThumbSize = 20.dp
-private val SliderTrackHeight = 4.dp
-private val SliderTickRadius = 1.dp
 
 @Composable
 fun PolicyNumber(number: Int) {
@@ -206,4 +207,10 @@ private fun getPolicyName(policyNumber: Int) = when (policyNumber) {
     6 -> stringResource(R.string.label_policy_6)
     7 -> stringResource(R.string.label_policy_7)
     else -> ""
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun PolicySliderComponentPreview() {
+    PolicySliderComponent(policyData = PreviewData.policies[2], onPolicySelected = {})
 }

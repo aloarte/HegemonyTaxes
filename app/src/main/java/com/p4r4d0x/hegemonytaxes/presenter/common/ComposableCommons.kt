@@ -25,10 +25,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import java.util.Locale
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 
 @Composable
 fun MultiStyleText(
@@ -77,4 +81,23 @@ fun HegemonyButton(
             textAlign = TextAlign.Center
         )
     }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun HegemonyButtonPreview() {
+    HegemonyButton(modifier = Modifier, text = "Calculate") {}
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun MultiStyleTextPreview() {
+    MultiStyleText(
+        textStyleList = listOf(
+            MultipleText("The calculated Income Tax is ", false),
+            MultipleText("12₳", true)
+        ),
+        highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE),
+        regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
+    )
 }

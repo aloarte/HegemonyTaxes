@@ -40,3 +40,4 @@ val WorkingClass = Red
 val MiddleClass = Yellow
 val CapitalistClass = Blue
 val State = Grey
+

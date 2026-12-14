@@ -11,19 +11,10 @@
     <string name="working_class_population_title">Population</string>
     <string name="working_class_population_descr_1">Enter your current population. Remember that the value must be between&#160;</string>
     <string name="working_class_population_descr_2">&#160;to&#160;</string>
-    <string name="working_class_calculate_btn">Calculate total taxes</string>
     <string name="working_class_screen_tax_result1">The calculated Income Tax is&#160;</string>
     <string name="working_class_screen_tax_result2">. Remember that this amount must be paid to the State.</string>
 
     <!-- state class screen -->
-    <string name="state_class_screen_input_data">Input data</string>
-    <string name="state_class_screen_classes_data">CLASSES DATA</string>
-    <string name="state_class_screen_wc_population">WC population</string>
-    <string name="state_class_screen_mc_external_worked_companies">MC external worked companies</string>
-    <string name="state_class_screen_mc_companies">MC companies</string>
-    <string name="state_class_screen_cc_companies">CC companies</string>
-    <string name="state_class_screen_cc_revenue">CC Revenue</string>
-    <string name="state_class_screen_calculate_total_taxes">Calculate total taxes</string>
     <string name="state_class_screen_inputs_description_start">Add the following inputs from the other classes: \n</string>
     <string name="state_class_screen_working_class_population">Working class: Population (</string>
     <string name="state_class_screen_to">&#160;to&#160;</string>
@@ -31,15 +22,6 @@
     <string name="state_class_screen_middle_class_own_companies">) and own companies (</string>
     <string name="state_class_screen_capitalist_class_companies">)\nCapitalist class: Companies (</string>
     <string name="state_class_screen_capitalist_class_profit">) and profit.</string>
-    <string name="state_class_screen_total_taxes_received">The total taxes received will be&#160;</string>
-    <string name="state_class_screen_total_taxes">%.0f₳</string>
-    <string name="state_class_screen_tax_separator">. \n - </string>
-    <string name="state_class_screen_working_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_working_class">&#160;from the Working Class \n - </string>
-    <string name="state_class_screen_middle_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_middle_class">&#160;from the Middle Class \n - </string>
-    <string name="state_class_screen_capitalist_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_capitalist_class">&#160;from the Capitalist Class</string>
 
     <!-- middle class screen -->
     <string name="middle_class_screen_external_companies_with_workers">External companies with workers</string>
@@ -47,7 +29,6 @@
     <string name="middle_class_screen_description_start">Add the companies that aren\'t yours where you have workers (</string>
     <string name="middle_class_screen_max">&#160;max)</string>
     <string name="middle_class_screen_and_your_companies">&#160;and your companies (</string>
-    <string name="middle_class_screen_calculate_total_taxes">Calculate total taxes</string>
     <string name="middle_class_screen_income_tax_calculated">The calculated Income Tax is&#160;</string>
     <string name="middle_class_screen_while_employment_tax">, while the Employment Tax is&#160;</string>
     <string name="middle_class_screen_total_of">. This gives a total of&#160;</string>
@@ -60,7 +41,6 @@
     <string name="capitalist_class_screen_description_max">&#160;max) and your revenue. This tool will first calculate the Employment Tax and then the Corporate Tax using the remaining revenue. Enter your</string>
     <string name="capitalist_class_screen_current_revenue_before_taxes">&#160;current revenue before either tax is paid</string>
     <string name="capitalist_class_screen_period">.</string>
-    <string name="capitalist_class_screen_calculate_total_taxes">Calculate total taxes</string>
     <string name="capitalist_class_screen_employment_tax_first">You pay the Employment Tax first:&#160;</string>
     <string name="capitalist_class_screen_leaving">, leaving&#160;</string>
     <string name="capitalist_class_screen_of_revenue">&#160;of Revenue. The Corporate Tax is then calculated from this remaining amount and is&#160;</string>
@@ -102,4 +82,9 @@
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. I will be happy to help you and will work to resolve any issues as soon as possible.</string>
 
+    <!-- Live result -->
+    <string name="live_result_idle">Change any value to recalculate</string>
+    <string name="live_result_updating">Updating…</string>
+    <string name="live_result_updated">Updated</string>
+    <string name="state_class_screen_total_received">Total received</string>
 </resources>

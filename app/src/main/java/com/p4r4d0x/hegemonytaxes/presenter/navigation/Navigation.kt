@@ -34,14 +34,14 @@ import com.p4r4d0x.hegemonytaxes.presenter.navigation.Screen.StateScreen
 import com.p4r4d0x.hegemonytaxes.presenter.navigation.Screen.WelcomeScreen
 import com.p4r4d0x.hegemonytaxes.presenter.navigation.Screen.WorkingClassScreen
 import com.p4r4d0x.hegemonytaxes.presenter.navigation.compose.HegemonyTopAppBar
-import com.p4r4d0x.hegemonytaxes.presenter.policies.PoliciesScreenScrollable
-import com.p4r4d0x.hegemonytaxes.presenter.roles.CapitalistClassScreenScrollable
-import com.p4r4d0x.hegemonytaxes.presenter.roles.MiddleClassScreenScrollable
-import com.p4r4d0x.hegemonytaxes.presenter.roles.RolesScreenScrollable
-import com.p4r4d0x.hegemonytaxes.presenter.roles.StateClassScreenScrollable
-import com.p4r4d0x.hegemonytaxes.presenter.roles.WorkingClassScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.policies.PoliciesScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.capitalist.CapitalistClassScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.MiddleClassScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker.RolesScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.state.StateClassScreenScrollable
+import com.p4r4d0x.hegemonytaxes.presenter.features.roles.working.WorkingClassScreenScrollable
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.PREFERENCE_WELCOME
-import com.p4r4d0x.hegemonytaxes.presenter.welcome.WelcomeScreen
+import com.p4r4d0x.hegemonytaxes.presenter.features.welcome.WelcomeScreen
 
 @Composable
 fun NavigationComponent(
