@@ -14,6 +14,8 @@ object UiConstants {
 
     const val LIVE_CALCULATION_DEBOUNCE_MS = 200L
 
+    val ROLE_SCREEN_BOTTOM_PADDING = 32.dp
+
     // ValueStepper
     val STEPPER_QUICK_INCREMENTS = listOf(10, 50, 100)
     val STEPPER_BUTTON_SHAPE = RoundedCornerShape(8.dp)

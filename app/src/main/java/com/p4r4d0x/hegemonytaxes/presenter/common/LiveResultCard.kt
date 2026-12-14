@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -35,7 +36,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.p4r4d0x.hegemonytaxes.R
+import com.p4r4d0x.hegemonytaxes.domain_data.model.ResultTaxes
 import com.p4r4d0x.hegemonytaxes.domain_data.model.RoleInputs
+import com.p4r4d0x.hegemonytaxes.domain_data.model.TaxesNotCalculated
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.CalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
@@ -61,6 +64,25 @@ fun AutoCalculateTaxes(
             delay(LIVE_CALCULATION_DEBOUNCE_MS)
         }
         currentOnEventTriggered(CalculateTaxes(inputs))
+    }
+}
+
+@Composable
+fun ScrollToResultOnUpdate(
+    listState: LazyListState,
+    result: ResultTaxes
+) {
+    var isFirstResult by remember { mutableStateOf(true) }
+    LaunchedEffect(result) {
+        if (result is TaxesNotCalculated) return@LaunchedEffect
+        if (isFirstResult) {
+            isFirstResult = false
+            return@LaunchedEffect
+        }
+        val lastIndex = listState.layoutInfo.totalItemsCount - 1
+        if (lastIndex >= 0 && listState.canScrollForward) {
+            listState.animateScrollToItem(lastIndex)
+        }
     }
 }
 

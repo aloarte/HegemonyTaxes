@@ -2,10 +2,12 @@ package com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +31,7 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
+import com.p4r4d0x.hegemonytaxes.presenter.common.ScrollToResultOnUpdate
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.IncomeAndEmploymentTaxesResult
@@ -37,6 +40,7 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.model.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.ROLE_SCREEN_BOTTOM_PADDING
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
 
 @Composable
@@ -56,6 +60,8 @@ fun MiddleClassScreenScrollable(
             ),
             onEventTriggered
         )
+        val listState = rememberLazyListState()
+        ScrollToResultOnUpdate(listState, uiState.resultTaxes)
         Column(
             modifier = modifier
                 .fillMaxHeight()
@@ -66,10 +72,12 @@ fun MiddleClassScreenScrollable(
             TaxSubToolbar(uiState)
             Divider(thickness = 10.dp, color = Color.Transparent)
             LazyColumn(
+                state = listState,
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp),
+                contentPadding = PaddingValues(bottom = ROLE_SCREEN_BOTTOM_PADDING),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item { RoleTitleSection(roleUi) }

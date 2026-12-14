@@ -2,6 +2,7 @@ package com.p4r4d0x.hegemonytaxes.presenter.features.roles.state
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -38,6 +39,7 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.model.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.ROLE_SCREEN_BOTTOM_PADDING
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
 
 @Composable
@@ -81,6 +83,7 @@ fun StateClassScreenScrollable(
                     .fillMaxHeight()
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp),
+                contentPadding = PaddingValues(bottom = ROLE_SCREEN_BOTTOM_PADDING),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item { RoleTitleSection(roleUi) }
@@ -157,7 +160,6 @@ fun StateClassScreenScrollable(
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
                 item { TotalReceivedTaxes(uiState, roleUi.mainColor) }
-                item { Divider(thickness = 20.dp, color = Color.Transparent) }
             }
         }
     }
