@@ -1,7 +1,6 @@
 package com.p4r4d0x.hegemonytaxes.presenter.features.roles.capitalist.composables
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
@@ -13,13 +12,12 @@ import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
 import com.p4r4d0x.hegemonytaxes.presenter.common.animatedAmount
 import com.p4r4d0x.hegemonytaxes.presenter.ui.model.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
-import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.CapitalistClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 
 @Composable
-internal fun EmploymentAndCorporateTaxesResult(uiState: UiState, accentColor: Color) {
+internal fun EmploymentAndCorporateTaxesResult(uiState: UiState) {
     (uiState.resultTaxes as? CapitalistClassTaxes)?.let { taxes ->
-        LiveResultCard(accentColor = accentColor) {
+        LiveResultCard {
             MultiStyleText(
                 textStyleList = listOf(
                     MultipleText(
@@ -62,7 +60,6 @@ private fun EmploymentAndCorporateTaxesResultPreview() {
                 reducedFromRevenue = 42,
                 totalTaxes = 14
             )
-        ),
-        accentColor = CapitalistClass
+        )
     )
 }

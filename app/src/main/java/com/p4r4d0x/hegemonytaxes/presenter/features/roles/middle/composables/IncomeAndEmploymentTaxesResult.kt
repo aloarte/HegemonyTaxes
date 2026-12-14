@@ -1,7 +1,6 @@
 package com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.p4r4d0x.hegemonytaxes.R
@@ -12,14 +11,13 @@ import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
 import com.p4r4d0x.hegemonytaxes.presenter.common.animatedAmount
 import com.p4r4d0x.hegemonytaxes.presenter.ui.model.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
-import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MiddleClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 
 @Composable
-internal fun IncomeAndEmploymentTaxesResult(uiState: UiState, accentColor: Color) {
+internal fun IncomeAndEmploymentTaxesResult(uiState: UiState) {
     (uiState.resultTaxes as? MiddleClassTaxes)?.let { taxes ->
-        LiveResultCard(accentColor = accentColor) {
+        LiveResultCard {
             MultiStyleText(
                 textStyleList = listOf(
                     MultipleText(
@@ -55,7 +53,6 @@ private fun IncomeAndEmploymentTaxesResultPreview() {
     IncomeAndEmploymentTaxesResult(
         uiState = PreviewData.uiState.copy(
             resultTaxes = MiddleClassTaxes(incomeTaxResult = 10, employmentTaxResult = 6, totalTaxes = 16)
-        ),
-        accentColor = MiddleClass
+        )
     )
 }

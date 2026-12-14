@@ -159,7 +159,7 @@ fun StateClassScreenScrollable(
                     ) { ccProfit = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item { TotalReceivedTaxes(uiState, roleUi.mainColor) }
+                item { TotalReceivedTaxes(uiState) }
             }
         }
     }

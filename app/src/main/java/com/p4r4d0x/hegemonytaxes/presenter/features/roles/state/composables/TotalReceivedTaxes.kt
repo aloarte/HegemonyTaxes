@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,19 +35,18 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.model.TaxShare
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.CapitalistClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MiddleClass
-import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.State
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WorkingClass
 
 @Composable
-internal fun TotalReceivedTaxes(uiState: UiState, accentColor: Color) {
+internal fun TotalReceivedTaxes(uiState: UiState) {
     (uiState.resultTaxes as? StateClassTaxes)?.let { taxes ->
         val shares = listOf(
             TaxShare(stringResource(R.string.name_working_class), taxes.wcTaxes, WorkingClass),
             TaxShare(stringResource(R.string.name_middle_class), taxes.mcTaxes, MiddleClass),
             TaxShare(stringResource(R.string.name_capitalist_class), taxes.ccTaxes, CapitalistClass)
         )
-        LiveResultCard(accentColor = accentColor) {
+        LiveResultCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -141,8 +139,7 @@ private fun TotalReceivedTaxesPreview() {
     TotalReceivedTaxes(
         uiState = PreviewData.uiState.copy(
             resultTaxes = StateClassTaxes(wcTaxes = 12, mcTaxes = 16, ccTaxes = 23, totalTaxes = 51)
-        ),
-        accentColor = State
+        )
     )
 }
 
@@ -152,8 +149,7 @@ private fun TotalReceivedTaxesDifferentSizePreview() {
     TotalReceivedTaxes(
         uiState = PreviewData.uiState.copy(
             resultTaxes = StateClassTaxes(wcTaxes = 20, mcTaxes = 70, ccTaxes = 10, totalTaxes = 100)
-        ),
-        accentColor = State
+        )
     )
 }
 

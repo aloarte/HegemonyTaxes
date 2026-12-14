@@ -107,7 +107,7 @@ fun MiddleClassScreenScrollable(
                     ) { ownCompanies = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item { IncomeAndEmploymentTaxesResult(uiState, roleUi.mainColor) }
+                item { IncomeAndEmploymentTaxesResult(uiState) }
             }
         }
     }

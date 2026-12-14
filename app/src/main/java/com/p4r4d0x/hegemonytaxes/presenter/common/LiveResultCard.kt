@@ -30,7 +30,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,9 +41,9 @@ import com.p4r4d0x.hegemonytaxes.domain_data.model.TaxesNotCalculated
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.CalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
-import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Blue
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LiveGreen
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MidDarkGrey
+import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.LIVE_CALCULATION_DEBOUNCE_MS
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.MONEY_SYMBOL
@@ -95,7 +94,6 @@ fun animatedAmount(value: Int): String {
 @Composable
 fun LiveResultCard(
     modifier: Modifier = Modifier,
-    accentColor: Color,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -108,7 +106,7 @@ fun LiveResultCard(
                 modifier = Modifier
                     .width(4.dp)
                     .fillMaxHeight()
-                    .background(accentColor)
+                    .background(Orange)
             )
             Column(
                 modifier = Modifier
@@ -139,7 +137,7 @@ fun LiveResultCard(
 @Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
 @Composable
 private fun LiveResultCardPreview() {
-    LiveResultCard(modifier = Modifier.padding(16.dp), accentColor = Blue) {
+    LiveResultCard(modifier = Modifier.padding(16.dp)) {
         Text(text = "Impuestos totales: ${animatedAmount(14)}", color = White)
     }
 }

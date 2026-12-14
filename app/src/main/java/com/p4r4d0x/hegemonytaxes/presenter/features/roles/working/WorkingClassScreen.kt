@@ -84,7 +84,7 @@ fun WorkingClassScreenScrollable(
                     ) { population = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item { IncomeTaxResult(uiState, roleUi.mainColor) }
+                item { IncomeTaxResult(uiState) }
             }
         }
     }

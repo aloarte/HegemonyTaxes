@@ -95,7 +95,7 @@ fun CapitalistClassScreenScrollable(
                     ) { profit = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item { EmploymentAndCorporateTaxesResult(uiState, roleUi.mainColor) }
+                item { EmploymentAndCorporateTaxesResult(uiState) }
             }
         }
     }
