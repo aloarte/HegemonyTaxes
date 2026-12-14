@@ -49,6 +49,10 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.data.RoleUiData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.checkValidRange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.getInputValidationError
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
+import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -187,4 +191,21 @@ fun RoleTitleCard(roleUi: RoleUiData) {
             )
         }
     }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun RoleInputTextPreview() {
+    RoleInputText(
+        roleUi = buildRoleUiData(HegemonyRole.State),
+        labelText = "Companies",
+        inputText = "5",
+        maxValue = 10
+    ) {}
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun RoleTitleCardPreview() {
+    RoleTitleCard(roleUi = buildRoleUiData(HegemonyRole.CapitalistClass))
 }

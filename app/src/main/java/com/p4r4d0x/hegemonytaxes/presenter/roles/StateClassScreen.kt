@@ -52,6 +52,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun StateClassScreenScrollable(
@@ -373,4 +375,21 @@ private fun TotalReceivedTaxes(uiState: UiState) {
             regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
         )
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun StateClassScreenPreview() {
+    StateClassScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun StateClassScreenResultPreview() {
+    StateClassScreenScrollable(
+        modifier = Modifier,
+        uiState = PreviewData.uiState.copy(
+            resultTaxes = StateClassTaxes(wcTaxes = 12, mcTaxes = 16, ccTaxes = 23, totalTaxes = 51)
+        )
+    ) {}
 }

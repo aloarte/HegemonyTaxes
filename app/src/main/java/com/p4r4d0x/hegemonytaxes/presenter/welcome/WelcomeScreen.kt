@@ -29,6 +29,10 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.PREFERENCE_WELCOME
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun WelcomeScreen(
@@ -90,3 +94,9 @@ fun WelcomeScreen(
     }
 }
 
+@Preview(showSystemUi = true)
+@Composable
+private fun WelcomeScreenPreview() {
+    val preferences = LocalContext.current.getSharedPreferences("preview", Context.MODE_PRIVATE)
+    WelcomeScreen(modifier = Modifier, preferences = preferences) {}
+}

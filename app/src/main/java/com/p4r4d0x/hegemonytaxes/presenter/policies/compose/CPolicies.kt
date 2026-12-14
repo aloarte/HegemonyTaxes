@@ -44,6 +44,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WEEducation
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WEHealthcare
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import java.util.Locale
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 fun getPolicyColor(policyType: PolicyType) = when (policyType) {
     PolicyType.FiscalPolicy -> FiscalPolicy
@@ -206,4 +208,10 @@ private fun getPolicyName(policyNumber: Int) = when (policyNumber) {
     6 -> stringResource(R.string.label_policy_6)
     7 -> stringResource(R.string.label_policy_7)
     else -> ""
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun PolicySliderComponentPreview() {
+    PolicySliderComponent(policyData = PreviewData.policies[2], onPolicySelected = {})
 }

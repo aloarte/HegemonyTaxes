@@ -9,14 +9,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.p4r4d0x.hegemonytaxes.R
 import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
@@ -29,8 +28,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.HegemonyButton
 import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
+import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleInputText
+import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleTitleSection
 import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
@@ -38,7 +38,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
-import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.verifyIntInputsSelection
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun MiddleClassScreenScrollable(
@@ -47,8 +48,8 @@ fun MiddleClassScreenScrollable(
     onEventTriggered: (UiEvent) -> Unit
 ) {
     HegemonyTaxesCalculatorTheme {
-        var companiesWithWorkers by remember { mutableStateOf(uiState.mcSelection.externalCompaniesWithWorkers.toString()) }
-        var ownCompanies by remember { mutableStateOf(uiState.mcSelection.ownCompanies.toString()) }
+        var companiesWithWorkers by rememberSaveable { mutableIntStateOf(uiState.mcSelection.externalCompaniesWithWorkers) }
+        var ownCompanies by rememberSaveable { mutableIntStateOf(uiState.mcSelection.ownCompanies) }
         val roleUi = buildRoleUiData(HegemonyRole.MiddleClass)
         Column(
             modifier = modifier
@@ -71,24 +72,25 @@ fun MiddleClassScreenScrollable(
                 item { MiddleClassTaxesDescription() }
                 item { Divider(thickness = 10.dp, color = Color.Transparent) }
                 item {
-                    RoleInputText(
-                        roleUi = roleUi,
-                        labelText = stringResource(
+                    ValueStepperCard(
+                        label = stringResource(
                             R.string.middle_class_screen_external_companies_with_workers
                         ),
-                        inputText = companiesWithWorkers,
-                        maxValue = STATE_MAX_COMPANIES + CAPITALIST_CLASS_MAX_COMPANIES,
-                        imeAction = ImeAction.Next
+                        value = companiesWithWorkers,
+                        type = StepperType.Numeric(
+                            min = 0,
+                            max = STATE_MAX_COMPANIES + CAPITALIST_CLASS_MAX_COMPANIES
+                        ),
+                        accentColor = roleUi.mainColor
                     ) { companiesWithWorkers = it }
                 }
+                item { Divider(thickness = 12.dp, color = Color.Transparent) }
                 item {
-                    RoleInputText(
-                        roleUi = roleUi,
-                        labelText = stringResource(
-                            R.string.middle_class_screen_own_companies
-                        ),
-                        inputText = ownCompanies,
-                        maxValue = MIDDLE_CLASS_MAX_COMPANIES
+                    ValueStepperCard(
+                        label = stringResource(R.string.middle_class_screen_own_companies),
+                        value = ownCompanies,
+                        type = StepperType.Numeric(min = 0, max = MIDDLE_CLASS_MAX_COMPANIES),
+                        accentColor = roleUi.mainColor
                     ) { ownCompanies = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
@@ -144,29 +146,22 @@ private fun MiddleClassTaxesDescription() {
 
 @Composable
 private fun CalculateIncomeAndEmploymentTaxesButton(
-    companiesWithWorkers: String,
-    ownCompanies: String,
+    companiesWithWorkers: Int,
+    ownCompanies: Int,
     onEventTriggered: (UiEvent) -> Unit
 ) {
-    val inputs = listOf(
-        companiesWithWorkers to (0..(CAPITALIST_CLASS_MAX_COMPANIES + STATE_MAX_COMPANIES)),
-        ownCompanies to (0..MIDDLE_CLASS_MAX_COMPANIES)
-    )
-
     HegemonyButton(
         modifier = Modifier.padding(horizontal = 20.dp),
-        text = stringResource(R.string.middle_class_screen_calculate_total_taxes)
+        text = stringResource(R.string.calculate_btn)
     ) {
-        if (verifyIntInputsSelection(inputs)) {
-            onEventTriggered(
-                UiEvent.CalculateTaxes(
-                    MiddleClassInputs(
-                        externalCompaniesWithWorkers = companiesWithWorkers.toInt(),
-                        ownCompanies = ownCompanies.toInt()
-                    )
+        onEventTriggered(
+            UiEvent.CalculateTaxes(
+                MiddleClassInputs(
+                    externalCompaniesWithWorkers = companiesWithWorkers,
+                    ownCompanies = ownCompanies
                 )
             )
-        }
+        )
     }
 }
 
@@ -200,4 +195,21 @@ private fun IncomeAndEmploymentTaxesResult(uiState: UiState) {
             regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
         )
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun MiddleClassScreenPreview() {
+    MiddleClassScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun MiddleClassScreenResultPreview() {
+    MiddleClassScreenScrollable(
+        modifier = Modifier,
+        uiState = PreviewData.uiState.copy(
+            resultTaxes = MiddleClassTaxes(incomeTaxResult = 10, employmentTaxResult = 6, totalTaxes = 16)
+        )
+    ) {}
 }

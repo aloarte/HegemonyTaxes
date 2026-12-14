@@ -101,4 +101,5 @@
     <string name="info_sheet_text_1">Se hai domande, suggerimenti o riscontri errori, puoi contattarmi tramite&#160;</string>
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Sarò felice di aiutarti e lavorerò per risolvere qualsiasi problema il prima possibile.</string>
+    <string name="calculate_btn">Calcola</string>
 </resources>

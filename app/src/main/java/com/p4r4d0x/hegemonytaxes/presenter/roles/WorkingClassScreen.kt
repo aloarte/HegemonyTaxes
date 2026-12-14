@@ -9,8 +9,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,8 +25,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.HegemonyButton
 import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
+import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleInputText
+import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleTitleSection
 import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
@@ -34,7 +35,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
-import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.verifyIntInputsSelection
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun WorkingClassScreenScrollable(
@@ -43,7 +45,7 @@ fun WorkingClassScreenScrollable(
     onEventTriggered: (UiEvent) -> Unit
 ) {
     HegemonyTaxesCalculatorTheme {
-        var population by remember { mutableStateOf(uiState.wcSelection.population.toString()) }
+        var population by rememberSaveable { mutableIntStateOf(uiState.wcSelection.population) }
         val roleUi = buildRoleUiData(HegemonyRole.WorkingClass)
         Column(
             modifier = modifier
@@ -67,11 +69,11 @@ fun WorkingClassScreenScrollable(
                 item { PopulationInputDescription() }
                 item { Divider(thickness = 10.dp, color = Color.Transparent) }
                 item {
-                    RoleInputText(
-                        roleUi = roleUi,
-                        labelText = stringResource(R.string.working_class_population_title),
-                        inputText = population,
-                        maxValue = 10
+                    ValueStepperCard(
+                        label = stringResource(R.string.working_class_population_title),
+                        value = population,
+                        type = StepperType.Numeric(min = 3, max = 10),
+                        accentColor = roleUi.mainColor
                     ) { population = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
@@ -100,18 +102,14 @@ private fun PopulationInputDescription() {
 
 @Composable
 private fun CalculateIncomeTaxButton(
-    population: String,
+    population: Int,
     onEventTriggered: (UiEvent) -> Unit
 ) {
-    val inputs = listOf(population to (3..10))
     HegemonyButton(
         modifier = Modifier.padding(horizontal = 20.dp),
-        text = stringResource(R.string.working_class_calculate_btn)
+        text = stringResource(R.string.calculate_btn)
     ) {
-        if (verifyIntInputsSelection(inputs)) {
-            onEventTriggered(UiEvent.CalculateTaxes(WorkingClassInputs(population.toInt())))
-        }
-
+        onEventTriggered(UiEvent.CalculateTaxes(WorkingClassInputs(population)))
     }
 }
 
@@ -130,4 +128,19 @@ private fun IncomeTaxResult(uiState: UiState) {
         )
     }
 
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun WorkingClassScreenPreview() {
+    WorkingClassScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun WorkingClassScreenResultPreview() {
+    WorkingClassScreenScrollable(
+        modifier = Modifier,
+        uiState = PreviewData.uiState.copy(resultTaxes = WorkingClassTaxes(incomeTaxResult = 12))
+    ) {}
 }

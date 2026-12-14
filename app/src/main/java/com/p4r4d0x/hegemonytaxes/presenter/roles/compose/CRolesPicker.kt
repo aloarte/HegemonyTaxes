@@ -27,6 +27,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.getRoleAvatar
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.getRoleBackground
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.getRoleMainColor
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun RolesDescription(state: UiState) {
@@ -85,4 +87,16 @@ fun RoleSection(role: HegemonyRole, onRoleSelected: () -> Unit) {
         )
 
     }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun RolesDescriptionPreview() {
+    RolesDescription(state = PreviewData.uiState)
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun RoleSectionPreview() {
+    RoleSection(role = HegemonyRole.MiddleClass) {}
 }

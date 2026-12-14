@@ -22,6 +22,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleSection
 import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RolesDescription
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun RolesScreenScrollable(
@@ -78,4 +80,10 @@ fun RolesScreenScrollable(
             }
         }
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun RolesScreenPreview() {
+    RolesScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
 }

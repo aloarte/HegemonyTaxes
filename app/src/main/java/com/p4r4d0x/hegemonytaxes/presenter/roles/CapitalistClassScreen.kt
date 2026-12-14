@@ -9,14 +9,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.p4r4d0x.hegemonytaxes.R
@@ -28,8 +27,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.HegemonyButton
 import com.p4r4d0x.hegemonytaxes.presenter.common.MultiStyleText
+import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
-import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleInputText
+import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.roles.compose.RoleTitleSection
 import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
@@ -37,6 +37,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.DESCRIPTION_TEXT_SIZE
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils.buildRoleUiData
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun CapitalistClassScreenScrollable(
@@ -45,8 +47,8 @@ fun CapitalistClassScreenScrollable(
     onEventTriggered: (UiEvent) -> Unit
 ) {
     HegemonyTaxesCalculatorTheme {
-        var companies by remember { mutableStateOf(uiState.ccSelection.companies.toString()) }
-        var profit by remember { mutableStateOf("0") }
+        var companies by rememberSaveable { mutableIntStateOf(uiState.ccSelection.companies) }
+        var profit by rememberSaveable { mutableIntStateOf(uiState.ccSelection.profit) }
         val roleUi = buildRoleUiData(HegemonyRole.CapitalistClass)
 
         Column(
@@ -70,25 +72,21 @@ fun CapitalistClassScreenScrollable(
                 item { CapitalistClassTaxesDescription() }
                 item { Divider(thickness = 10.dp, color = Color.Transparent) }
                 item {
-                    RoleInputText(
-                        roleUi = roleUi,
-                        labelText = stringResource(R.string.capitalist_class_screen_companies),
-                        inputText = companies,
-                        maxValue = CAPITALIST_CLASS_MAX_COMPANIES,
-                        imeAction = ImeAction.Next
-                    ) {
-                        companies = it
-                    }
+                    ValueStepperCard(
+                        label = stringResource(R.string.capitalist_class_screen_companies),
+                        value = companies,
+                        type = StepperType.Numeric(min = 0, max = CAPITALIST_CLASS_MAX_COMPANIES),
+                        accentColor = roleUi.mainColor
+                    ) { companies = it }
                 }
+                item { Divider(thickness = 12.dp, color = Color.Transparent) }
                 item {
-                    RoleInputText(
-                        roleUi = roleUi,
-                        labelText = stringResource(R.string.capitalist_class_screen_revenue),
-                        inputText = profit,
-                        maxValue = Integer.MAX_VALUE
-                    ) {
-                        profit = it
-                    }
+                    ValueStepperCard(
+                        label = stringResource(R.string.capitalist_class_screen_revenue),
+                        value = profit,
+                        type = StepperType.Money(quickIncrements = listOf(10, 50, 100)),
+                        accentColor = roleUi.mainColor
+                    ) { profit = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
                 item {
@@ -138,29 +136,22 @@ fun CapitalistClassTaxesDescription() {
 
 @Composable
 fun CalculateEmploymentAndCorporateTaxesButton(
-    companies: String,
-    profit: String,
+    companies: Int,
+    profit: Int,
     onEventTriggered: (UiEvent) -> Unit
 ) {
-    val inputs = listOf(
-        companies to (0..CAPITALIST_CLASS_MAX_COMPANIES),
-        profit to (0..Int.MAX_VALUE)
-    )
-
     HegemonyButton(
         modifier = Modifier.padding(horizontal = 20.dp),
-        text = stringResource(R.string.capitalist_class_screen_calculate_total_taxes)
+        text = stringResource(R.string.calculate_btn)
     ) {
-        if (Utils.verifyIntInputsSelection(inputs)) {
-            onEventTriggered(
-                UiEvent.CalculateTaxes(
-                    CapitalistClassInputs(
-                        companies = companies.toInt(),
-                        profit = profit.toInt()
-                    )
+        onEventTriggered(
+            UiEvent.CalculateTaxes(
+                CapitalistClassInputs(
+                    companies = companies,
+                    profit = profit
                 )
             )
-        }
+        )
     }
 }
 
@@ -209,4 +200,26 @@ fun EmploymentAndCorporateTaxesResult(uiState: UiState) {
             regularStyle = Utils.getBoldSpanStyle(16.sp)
         )
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun CapitalistClassScreenPreview() {
+    CapitalistClassScreenScrollable(modifier = Modifier, uiState = PreviewData.uiState) {}
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun CapitalistClassScreenResultPreview() {
+    CapitalistClassScreenScrollable(
+        modifier = Modifier,
+        uiState = PreviewData.uiState.copy(
+            resultTaxes = CapitalistClassTaxes(
+                employmentTaxResult = 8,
+                corporateTaxResult = 15,
+                reducedFromRevenue = 92,
+                totalTaxes = 23
+            )
+        )
+    ) {}
 }

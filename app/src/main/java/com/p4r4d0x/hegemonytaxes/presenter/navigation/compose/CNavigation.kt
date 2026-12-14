@@ -43,6 +43,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.NunitoFontFamily
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
+import androidx.compose.foundation.layout.Box
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -153,4 +156,18 @@ fun AppBarTitle() {
             overflow = TextOverflow.Ellipsis,
         )
     }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun HegemonyTopAppBarPreview() {
+    HegemonyTopAppBar(uiState = PreviewData.uiState, onBackPressed = {}) { padding ->
+        Box(modifier = Modifier.padding(padding))
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun AppBarTitlePreview() {
+    AppBarTitle()
 }

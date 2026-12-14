@@ -21,6 +21,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.NunitoFontFamily
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun TaxSubToolbar(uiState: UiState, modifier: Modifier = Modifier) {
@@ -82,4 +84,10 @@ fun TaxSubToolbar(uiState: UiState, modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun TaxSubToolbarPreview() {
+    TaxSubToolbar(uiState = PreviewData.uiState)
 }

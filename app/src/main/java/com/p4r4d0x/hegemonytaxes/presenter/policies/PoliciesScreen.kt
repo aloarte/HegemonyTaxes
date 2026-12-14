@@ -27,6 +27,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.data.MultipleText
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
 import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
+import androidx.compose.ui.tooling.preview.Preview
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 
 @Composable
 fun PoliciesScreenScrollable(
@@ -134,4 +136,10 @@ private fun PoliciesActionsRow(onEventTriggered: (UiEvent) -> Unit) {
             onEventTriggered(UiEvent.ResetPolicies)
         }
     }
+}
+
+@Preview(showSystemUi = true)
+@Composable
+private fun PoliciesScreenPreview() {
+    PoliciesScreenScrollable(uiState = PreviewData.uiState) {}
 }

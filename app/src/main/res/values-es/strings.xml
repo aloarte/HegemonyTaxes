@@ -95,4 +95,5 @@
     <string name="info_sheet_text_1">Si tienes alguna duda, sugerencia o detectas algún error, puedes ponerte en contacto conmigo a través de&#160;</string>
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Estaré encantado de atenderte y trabajaré para resolver cualquier incidencia lo antes posible.</string>
+    <string name="calculate_btn">Calcular</string>
 </resources>
