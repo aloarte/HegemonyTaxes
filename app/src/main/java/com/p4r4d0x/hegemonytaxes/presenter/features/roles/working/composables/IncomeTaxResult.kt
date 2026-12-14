@@ -17,7 +17,7 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.Utils
 @Composable
 internal fun IncomeTaxResult(uiState: UiState) {
     (uiState.resultTaxes as? WorkingClassTaxes)?.let { taxes ->
-        LiveResultCard {
+        LiveResultCard(updateKey = taxes) {
             MultiStyleText(
                 textStyleList = listOf(
                     MultipleText(stringResource(R.string.working_class_screen_tax_result1), false),

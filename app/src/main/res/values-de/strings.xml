@@ -88,6 +88,8 @@
     <string name="info_sheet_text_3">. Ich helfe dir gerne weiter und werde daran arbeiten, alle Probleme so schnell wie möglich zu lösen.</string>
 
     <!-- Live result -->
-    <string name="live_result_hint">Wird automatisch aktualisiert</string>
+    <string name="live_result_idle">Ändere einen Wert zum Neuberechnen</string>
+    <string name="live_result_updating">Wird aktualisiert…</string>
+    <string name="live_result_updated">Aktualisiert</string>
     <string name="state_class_screen_total_received">Gesamteinnahmen</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.p4r4d0x.hegemonytaxes.presenter.features.roles.state.composables
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +39,8 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.CapitalistClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MiddleClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WorkingClass
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.RESULT_NUMBER_ANIMATION_DELAY_MS
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.RESULT_NUMBER_ANIMATION_MS
 
 @Composable
 internal fun TotalReceivedTaxes(uiState: UiState) {
@@ -46,7 +50,7 @@ internal fun TotalReceivedTaxes(uiState: UiState) {
             TaxShare(stringResource(R.string.name_middle_class), taxes.mcTaxes, MiddleClass),
             TaxShare(stringResource(R.string.name_capitalist_class), taxes.ccTaxes, CapitalistClass)
         )
-        LiveResultCard {
+        LiveResultCard(updateKey = taxes) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -88,6 +92,11 @@ private fun TaxShareBar(shares: List<TaxShare>) {
         shares.forEach { share ->
             val weight by animateFloatAsState(
                 targetValue = share.amount.toFloat(),
+                animationSpec = tween(
+                    durationMillis = RESULT_NUMBER_ANIMATION_MS,
+                    delayMillis = RESULT_NUMBER_ANIMATION_DELAY_MS,
+                    easing = FastOutSlowInEasing
+                ),
                 label = "taxShareWeight"
             )
             if (weight > 0f) {

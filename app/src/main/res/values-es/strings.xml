@@ -76,6 +76,8 @@
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Estaré encantado de atenderte y trabajaré para resolver cualquier incidencia lo antes posible.</string>
     <!-- Live result -->
-    <string name="live_result_hint">Se actualiza solo</string>
+    <string name="live_result_idle">Cambia un valor y se recalcula solo</string>
+    <string name="live_result_updating">Actualizando…</string>
+    <string name="live_result_updated">Actualizado</string>
     <string name="state_class_screen_total_received">Total recibido</string>
 </resources>

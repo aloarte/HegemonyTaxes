@@ -41,5 +41,3 @@ val MiddleClass = Yellow
 val CapitalistClass = Blue
 val State = Grey
 
-// Indicador de resultado en vivo
-val LiveGreen = Color(0xFF4CAF50)

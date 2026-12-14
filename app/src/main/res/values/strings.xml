@@ -83,6 +83,8 @@
     <string name="info_sheet_text_3">. I will be happy to help you and will work to resolve any issues as soon as possible.</string>
 
     <!-- Live result -->
-    <string name="live_result_hint">Updates automatically</string>
+    <string name="live_result_idle">Change any value to recalculate</string>
+    <string name="live_result_updating">Updating…</string>
+    <string name="live_result_updated">Updated</string>
     <string name="state_class_screen_total_received">Total received</string>
 </resources>
