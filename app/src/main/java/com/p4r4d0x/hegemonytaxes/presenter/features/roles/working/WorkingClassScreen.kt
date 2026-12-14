@@ -23,11 +23,12 @@ import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
 import com.p4r4d0x.hegemonytaxes.domain_data.model.WorkingClassTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
+import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
+import com.p4r4d0x.hegemonytaxes.domain_data.model.WorkingClassInputs
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
-import com.p4r4d0x.hegemonytaxes.presenter.features.roles.working.composables.CalculateIncomeTaxButton
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.working.composables.IncomeTaxResult
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.working.composables.PopulationInputDescription
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
@@ -44,6 +45,7 @@ fun WorkingClassScreenScrollable(
     HegemonyTaxesCalculatorTheme {
         var population by rememberSaveable { mutableIntStateOf(uiState.wcSelection.population) }
         val roleUi = buildRoleUiData(HegemonyRole.WorkingClass)
+        AutoCalculateTaxes(WorkingClassInputs(population), onEventTriggered)
         Column(
             modifier = modifier
                 .fillMaxHeight()
@@ -74,8 +76,7 @@ fun WorkingClassScreenScrollable(
                     ) { population = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item { CalculateIncomeTaxButton(population, onEventTriggered) }
-                item { IncomeTaxResult(uiState) }
+                item { IncomeTaxResult(uiState, roleUi.mainColor) }
             }
         }
     }

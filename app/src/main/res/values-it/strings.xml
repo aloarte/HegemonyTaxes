@@ -9,19 +9,10 @@
     <string name="working_class_population_title">Popolazione</string>
     <string name="working_class_population_descr_1">Inserisci la popolazione attuale. Ricorda che il valore deve essere compreso tra&#160;</string>
     <string name="working_class_population_descr_2">&#160;e&#160;</string>
-    <string name="working_class_calculate_btn">Calcola il totale delle tasse</string>
     <string name="working_class_screen_tax_result1">La Tassa sul Reddito calcolata è pari a&#160;</string>
     <string name="working_class_screen_tax_result2">. Ricorda che questo importo deve essere versato allo Stato.</string>
 
     <!-- state class screen -->
-    <string name="state_class_screen_input_data">Dati da inserire</string>
-    <string name="state_class_screen_classes_data">DATI DELLE CLASSI</string>
-    <string name="state_class_screen_wc_population">Popolazione WC</string>
-    <string name="state_class_screen_mc_external_worked_companies">Aziende esterne con lavoratori MC</string>
-    <string name="state_class_screen_mc_companies">Aziende MC</string>
-    <string name="state_class_screen_cc_companies">Aziende CC</string>
-    <string name="state_class_screen_cc_revenue">Entrate CC</string>
-    <string name="state_class_screen_calculate_total_taxes">Calcola il totale delle tasse</string>
     <string name="state_class_screen_inputs_description_start">Inserisci i seguenti dati forniti dalle altre classi: \n</string>
     <string name="state_class_screen_working_class_population">Classe Operaia: Popolazione (</string>
     <string name="state_class_screen_to">&#160;a&#160;</string>
@@ -29,15 +20,6 @@
     <string name="state_class_screen_middle_class_own_companies">) e aziende di proprietà (</string>
     <string name="state_class_screen_capitalist_class_companies">)\nClasse Capitalista: Aziende (</string>
     <string name="state_class_screen_capitalist_class_profit">) e profitti.</string>
-    <string name="state_class_screen_total_taxes_received">Il totale delle tasse riscosse sarà pari a&#160;</string>
-    <string name="state_class_screen_total_taxes">%.0f₳</string>
-    <string name="state_class_screen_tax_separator">. \n - </string>
-    <string name="state_class_screen_working_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_working_class">&#160;dalla Classe Operaia \n - </string>
-    <string name="state_class_screen_middle_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_middle_class">&#160;dalla Classe Media \n - </string>
-    <string name="state_class_screen_capitalist_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_capitalist_class">&#160;dalla Classe Capitalista</string>
 
     <!-- middle class screen -->
     <string name="middle_class_screen_external_companies_with_workers">Aziende esterne in cui lavori</string>
@@ -45,7 +27,6 @@
     <string name="middle_class_screen_description_start">Inserisci le aziende che non sono di tua proprietà e in cui lavori (</string>
     <string name="middle_class_screen_max">&#160;max)</string>
     <string name="middle_class_screen_and_your_companies">&#160;e le tue aziende (</string>
-    <string name="middle_class_screen_calculate_total_taxes">Calcola il totale delle tasse</string>
     <string name="middle_class_screen_income_tax_calculated">La Tassa sul Fatturato calcolata è pari a&#160;</string>
     <string name="middle_class_screen_while_employment_tax">, mentre la Tassa sul Lavoro è pari a&#160;</string>
     <string name="middle_class_screen_total_of">. Il totale ammonta quindi a&#160;</string>
@@ -58,7 +39,6 @@
     <string name="capitalist_class_screen_description_max">&#160;max) e le tue Entrate. Questo strumento calcolerà prima la Tassa sul Lavoro e successivamente la Tassa sulla Corporazione utilizzando le Entrate rimanenti. Inserisci le tue</string>
     <string name="capitalist_class_screen_current_revenue_before_taxes">&#160;Entrate attuali prima del pagamento di entrambe le tasse</string>
     <string name="capitalist_class_screen_period">.</string>
-    <string name="capitalist_class_screen_calculate_total_taxes">Calcola il totale delle tasse</string>
     <string name="capitalist_class_screen_employment_tax_first">Per prima cosa paghi la Tassa sul Lavoro:&#160;</string>
     <string name="capitalist_class_screen_leaving">, lasciando&#160;</string>
     <string name="capitalist_class_screen_of_revenue">&#160;di Entrate. La Tassa sulla Corporazione viene quindi calcolata su questo importo residuo ed è pari a&#160;</string>
@@ -101,5 +81,7 @@
     <string name="info_sheet_text_1">Se hai domande, suggerimenti o riscontri errori, puoi contattarmi tramite&#160;</string>
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Sarò felice di aiutarti e lavorerò per risolvere qualsiasi problema il prima possibile.</string>
-    <string name="calculate_btn">Calcola</string>
+    <!-- Live result -->
+    <string name="live_result_hint">Si aggiorna automaticamente</string>
+    <string name="state_class_screen_total_received">Totale ricevuto</string>
 </resources>

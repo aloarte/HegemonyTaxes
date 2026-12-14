@@ -26,11 +26,12 @@ import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.MIDDLE_CLASS_MAX_CO
 import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.STATE_MAX_COMPANIES
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
+import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
+import com.p4r4d0x.hegemonytaxes.domain_data.model.MiddleClassInputs
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
-import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.CalculateIncomeAndEmploymentTaxesButton
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.IncomeAndEmploymentTaxesResult
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.MiddleClassTaxesDescription
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
@@ -48,6 +49,13 @@ fun MiddleClassScreenScrollable(
         var companiesWithWorkers by rememberSaveable { mutableIntStateOf(uiState.mcSelection.externalCompaniesWithWorkers) }
         var ownCompanies by rememberSaveable { mutableIntStateOf(uiState.mcSelection.ownCompanies) }
         val roleUi = buildRoleUiData(HegemonyRole.MiddleClass)
+        AutoCalculateTaxes(
+            MiddleClassInputs(
+                externalCompaniesWithWorkers = companiesWithWorkers,
+                ownCompanies = ownCompanies
+            ),
+            onEventTriggered
+        )
         Column(
             modifier = modifier
                 .fillMaxHeight()
@@ -91,14 +99,7 @@ fun MiddleClassScreenScrollable(
                     ) { ownCompanies = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item {
-                    CalculateIncomeAndEmploymentTaxesButton(
-                        companiesWithWorkers,
-                        ownCompanies,
-                        onEventTriggered
-                    )
-                }
-                item { IncomeAndEmploymentTaxesResult(uiState) }
+                item { IncomeAndEmploymentTaxesResult(uiState, roleUi.mainColor) }
             }
         }
     }

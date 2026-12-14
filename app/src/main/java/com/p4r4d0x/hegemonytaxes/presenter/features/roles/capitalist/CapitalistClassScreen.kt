@@ -24,10 +24,11 @@ import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
 import com.p4r4d0x.hegemonytaxes.domain_data.utils.Constants.CAPITALIST_CLASS_MAX_COMPANIES
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
+import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
+import com.p4r4d0x.hegemonytaxes.domain_data.model.CapitalistClassInputs
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
-import com.p4r4d0x.hegemonytaxes.presenter.features.roles.capitalist.composables.CalculateEmploymentAndCorporateTaxesButton
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.capitalist.composables.CapitalistClassTaxesDescription
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.capitalist.composables.EmploymentAndCorporateTaxesResult
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
@@ -46,6 +47,7 @@ fun CapitalistClassScreenScrollable(
         var companies by rememberSaveable { mutableIntStateOf(uiState.ccSelection.companies) }
         var profit by rememberSaveable { mutableIntStateOf(uiState.ccSelection.profit) }
         val roleUi = buildRoleUiData(HegemonyRole.CapitalistClass)
+        AutoCalculateTaxes(CapitalistClassInputs(companies = companies, profit = profit), onEventTriggered)
 
         Column(
             modifier = modifier
@@ -85,14 +87,7 @@ fun CapitalistClassScreenScrollable(
                     ) { profit = it }
                 }
                 item { Divider(thickness = 20.dp, color = Color.Transparent) }
-                item {
-                    CalculateEmploymentAndCorporateTaxesButton(
-                        companies,
-                        profit,
-                        onEventTriggered
-                    )
-                }
-                item { EmploymentAndCorporateTaxesResult(uiState) }
+                item { EmploymentAndCorporateTaxesResult(uiState, roleUi.mainColor) }
             }
         }
     }

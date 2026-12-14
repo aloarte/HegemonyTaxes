@@ -7,17 +7,8 @@
     <string name="working_class_population_title">Población</string>
     <string name="working_class_population_descr_1">Introduce tu población actual. Recuerda que el valor debe estar entre&#160;</string>
     <string name="working_class_population_descr_2">&#160;y&#160;</string>
-    <string name="working_class_calculate_btn">Calcular impuestos totales</string>
     <string name="working_class_screen_tax_result1">El Impuesto sobre la Renta calculado es de&#160;</string>
     <string name="working_class_screen_tax_result2">. Recuerda que esta cantidad debe pagarse al Estado.</string>
-    <string name="state_class_screen_input_data">Datos de entrada</string>
-    <string name="state_class_screen_classes_data">DATOS DE LAS CLASES</string>
-    <string name="state_class_screen_wc_population">Población de la clase obrera</string>
-    <string name="state_class_screen_mc_external_worked_companies">Empresas externas de la clase media con trabajadores</string>
-    <string name="state_class_screen_mc_companies">Empresas de la clase media</string>
-    <string name="state_class_screen_cc_companies">Empresas de la clase capitalista</string>
-    <string name="state_class_screen_cc_revenue">Rentas de la clase capitalista</string>
-    <string name="state_class_screen_calculate_total_taxes">Calcular impuestos totales</string>
     <string name="state_class_screen_inputs_description_start">Añade los siguientes datos de las otras clases: \n</string>
     <string name="state_class_screen_working_class_population">Clase obrera: Población (</string>
     <string name="state_class_screen_to">&#160;a&#160;</string>
@@ -25,15 +16,6 @@
     <string name="state_class_screen_middle_class_own_companies">) y empresas propias (</string>
     <string name="state_class_screen_capitalist_class_companies">)\nClase capitalista: Empresas (</string>
     <string name="state_class_screen_capitalist_class_profit">) y rentas.</string>
-    <string name="state_class_screen_total_taxes_received">El total de impuestos recibidos será de&#160;</string>
-    <string name="state_class_screen_total_taxes">%.0f₳</string>
-    <string name="state_class_screen_tax_separator">. \n - </string>
-    <string name="state_class_screen_working_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_working_class">&#160;de la clase obrera \n - </string>
-    <string name="state_class_screen_middle_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_middle_class">&#160;de la clase media \n - </string>
-    <string name="state_class_screen_capitalist_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_capitalist_class">&#160;de la clase capitalista</string>
 
     <!-- pantalla de la clase media -->
     <string name="middle_class_screen_external_companies_with_workers">Empresas externas con trabajadores</string>
@@ -41,7 +23,6 @@
     <string name="middle_class_screen_description_start">Añade las empresas que no son tuyas en las que tienes trabajadores (</string>
     <string name="middle_class_screen_max">&#160;máx.)</string>
     <string name="middle_class_screen_and_your_companies">&#160;y tus empresas (</string>
-    <string name="middle_class_screen_calculate_total_taxes">Calcular impuestos totales</string>
     <string name="middle_class_screen_income_tax_calculated">El Impuesto sobre la Renta calculado es de&#160;</string>
     <string name="middle_class_screen_while_employment_tax">, mientras que el Impuesto al Empleo es de&#160;</string>
     <string name="middle_class_screen_total_of">. Esto supone un total de&#160;</string>
@@ -54,7 +35,6 @@
     <string name="capitalist_class_screen_description_max">&#160;máx.) y tus rentas. Esta herramienta calculará primero el Impuesto al Empleo y, después, el Impuesto Corporativo utilizando las rentas restantes. Introduce tus</string>
     <string name="capitalist_class_screen_current_revenue_before_taxes">&#160;rentas actuales antes de pagar cualquiera de los dos impuestos</string>
     <string name="capitalist_class_screen_period">.</string>
-    <string name="capitalist_class_screen_calculate_total_taxes">Calcular impuestos totales</string>
     <string name="capitalist_class_screen_employment_tax_first">Primero pagas el Impuesto al Empleo:&#160;</string>
     <string name="capitalist_class_screen_leaving">, quedando&#160;</string>
     <string name="capitalist_class_screen_of_revenue">&#160;de rentas. A continuación, se calcula el impuesto corporativo sobre esta cantidad restante, que asciende a&#160;</string>
@@ -95,5 +75,7 @@
     <string name="info_sheet_text_1">Si tienes alguna duda, sugerencia o detectas algún error, puedes ponerte en contacto conmigo a través de&#160;</string>
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Estaré encantado de atenderte y trabajaré para resolver cualquier incidencia lo antes posible.</string>
-    <string name="calculate_btn">Calcular</string>
+    <!-- Live result -->
+    <string name="live_result_hint">Se actualiza solo</string>
+    <string name="state_class_screen_total_received">Total recibido</string>
 </resources>

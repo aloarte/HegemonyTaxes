@@ -11,19 +11,10 @@
     <string name="working_class_population_title">Bevölkerungszahl</string>
     <string name="working_class_population_descr_1">Gib deine aktuelle Bevölkerungszahl ein. Denke daran, dass der Wert zwischen&#160;</string>
     <string name="working_class_population_descr_2">&#160;und&#160;</string>
-    <string name="working_class_calculate_btn">Steuern berechnen</string>
     <string name="working_class_screen_tax_result1">Die berechnete Einkommensteuer beträgt&#160;</string>
     <string name="working_class_screen_tax_result2">. Denke daran, dass dieser Betrag an den Staat gezahlt werden muss.</string>
 
     <!-- state class screen -->
-    <string name="state_class_screen_input_data">Daten eingeben</string>
-    <string name="state_class_screen_classes_data">KLASSENDATEN</string>
-    <string name="state_class_screen_wc_population">Bevölkerungszahl der Arbeiterklasse</string>
-    <string name="state_class_screen_mc_external_worked_companies">Fremde Unternehmen mit Arbeitskräften der Mittelschicht</string>
-    <string name="state_class_screen_mc_companies">Unternehmen der Mittelschicht</string>
-    <string name="state_class_screen_cc_companies">Unternehmen der Kapitalistenklasse</string>
-    <string name="state_class_screen_cc_revenue">Einnahmen der Kapitalistenklasse</string>
-    <string name="state_class_screen_calculate_total_taxes">Steuern insgesamt berechnen</string>
     <string name="state_class_screen_inputs_description_start">Gib die folgenden Angaben der anderen Klassen ein: \n</string>
     <string name="state_class_screen_working_class_population">Arbeiterklasse: Bevölkerungszahl (</string>
     <string name="state_class_screen_to">&#160;bis&#160;</string>
@@ -31,15 +22,6 @@
     <string name="state_class_screen_middle_class_own_companies">) und eigene Unternehmen (</string>
     <string name="state_class_screen_capitalist_class_companies">)\nKapitalistenklasse: Unternehmen (</string>
     <string name="state_class_screen_capitalist_class_profit">) und Einnahmen.</string>
-    <string name="state_class_screen_total_taxes_received">Die insgesamt erhaltenen Steuern betragen&#160;</string>
-    <string name="state_class_screen_total_taxes">%.0f₳</string>
-    <string name="state_class_screen_tax_separator">. \n - </string>
-    <string name="state_class_screen_working_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_working_class">&#160;von der Arbeiterklasse \n - </string>
-    <string name="state_class_screen_middle_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_middle_class">&#160;von der Mittelschicht \n - </string>
-    <string name="state_class_screen_capitalist_class_taxes">%.0f₳</string>
-    <string name="state_class_screen_from_capitalist_class">&#160;von der Kapitalistenklasse</string>
 
     <!-- middle class screen -->
     <string name="middle_class_screen_external_companies_with_workers">Fremde Unternehmen mit eigenen Arbeitskräften</string>
@@ -47,7 +29,6 @@
     <string name="middle_class_screen_description_start">Zähle die Unternehmen, die nicht dir gehören, in denen du aber Arbeitskräfte hast (</string>
     <string name="middle_class_screen_max">&#160;max.)</string>
     <string name="middle_class_screen_and_your_companies">&#160;und deine eigenen Unternehmen (</string>
-    <string name="middle_class_screen_calculate_total_taxes">Steuern insgesamt berechnen</string>
     <string name="middle_class_screen_income_tax_calculated">Die berechnete Einkommensteuer beträgt&#160;</string>
     <string name="middle_class_screen_while_employment_tax">, während die Lohnsteuer&#160;</string>
     <string name="middle_class_screen_total_of">beträgt. Insgesamt ergibt das&#160;</string>
@@ -60,7 +41,6 @@
     <string name="capitalist_class_screen_description_max">&#160;max.) und deine Einnahmen ein. Dieses Tool berechnet zuerst die Lohnsteuer und anschließend anhand der verbleibenden Einnahmen die Körperschaftssteuer. Gib deine</string>
     <string name="capitalist_class_screen_current_revenue_before_taxes">&#160;aktuellen Einnahmen vor der Zahlung der Steuern ein</string>
     <string name="capitalist_class_screen_period">.</string>
-    <string name="capitalist_class_screen_calculate_total_taxes">Steuern insgesamt berechnen</string>
     <string name="capitalist_class_screen_employment_tax_first">Du zahlst zuerst die Lohnsteuer:&#160;</string>
     <string name="capitalist_class_screen_leaving">, sodass&#160;</string>
     <string name="capitalist_class_screen_of_revenue">&#160;an Einnahmen verbleiben. Die Körperschaftssteuer wird anschließend aus diesem verbleibenden Betrag berechnet und beträgt&#160;</string>
@@ -107,5 +87,7 @@
     <string name="info_sheet_text_2">aloarter.dev@gmail.com</string>
     <string name="info_sheet_text_3">. Ich helfe dir gerne weiter und werde daran arbeiten, alle Probleme so schnell wie möglich zu lösen.</string>
 
-    <string name="calculate_btn">Berechnen</string>
+    <!-- Live result -->
+    <string name="live_result_hint">Wird automatisch aktualisiert</string>
+    <string name="state_class_screen_total_received">Gesamteinnahmen</string>
 </resources>
