@@ -17,19 +17,17 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LighterGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LighterRed
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LighterYellow
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.NunitoFontFamily
-import androidx.compose.ui.graphics.Color
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Red
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Yellow
-import java.util.Locale
 
 object Utils {
 
-    fun getHighlightedSpanStyle(textSize: TextUnit, color: Color = Orange) = SpanStyle(
+    fun getHighlightedSpanStyle(textSize: TextUnit) = SpanStyle(
         letterSpacing = 0.5.sp,
         fontSize = textSize,
-        color = color,
+        color = Orange,
         fontFamily = NunitoFontFamily,
         fontWeight = FontWeight.Bold
     )

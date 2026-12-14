@@ -43,9 +43,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Blue
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.LiveGreen
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MidDarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.LIVE_CALCULATION_DEBOUNCE_MS
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.MONEY_SYMBOL
 import kotlinx.coroutines.delay
-
-const val LIVE_CALCULATION_DEBOUNCE_MS = 200L
 
 @Composable
 fun AutoCalculateTaxes(
@@ -67,7 +67,7 @@ fun AutoCalculateTaxes(
 @Composable
 fun animatedAmount(value: Int): String {
     val animated by animateIntAsState(targetValue = value, label = "animatedAmount")
-    return "$animated₳"
+    return "$animated$MONEY_SYMBOL"
 }
 
 @Composable

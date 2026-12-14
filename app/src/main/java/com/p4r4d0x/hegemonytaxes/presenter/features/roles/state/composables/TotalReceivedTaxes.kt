@@ -32,14 +32,13 @@ import com.p4r4d0x.hegemonytaxes.domain_data.model.StateClassTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.LiveResultCard
 import com.p4r4d0x.hegemonytaxes.presenter.common.animatedAmount
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.TaxShare
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.CapitalistClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MiddleClass
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.State
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.WorkingClass
-
-private data class TaxShare(val label: String, val amount: Int, val color: Color)
 
 @Composable
 internal fun TotalReceivedTaxes(uiState: UiState, accentColor: Color) {

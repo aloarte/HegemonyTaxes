@@ -29,12 +29,12 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
-import com.p4r4d0x.hegemonytaxes.presenter.common.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.state.composables.StateClassGroupHeader
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.state.composables.StateInputsDescription
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.state.composables.TotalReceivedTaxes
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.StepperType
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.HegemonyTaxesCalculatorTheme
@@ -151,7 +151,7 @@ fun StateClassScreenScrollable(
                     ValueStepperCard(
                         label = stringResource(R.string.capitalist_class_screen_revenue),
                         value = ccProfit,
-                        type = StepperType.Money(quickIncrements = listOf(10, 50, 100)),
+                        type = StepperType.Money(),
                         accentColor = roleUi.mainColor
                     ) { ccProfit = it }
                 }

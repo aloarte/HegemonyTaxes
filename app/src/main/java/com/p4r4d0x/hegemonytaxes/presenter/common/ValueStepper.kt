@@ -2,22 +2,24 @@ package com.p4r4d0x.hegemonytaxes.presenter.common
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
@@ -26,9 +28,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,12 +39,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -54,50 +55,23 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.StepperType
+import com.p4r4d0x.hegemonytaxes.presenter.ui.model.clamp
+import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Blue
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.DarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.MidDarkGrey
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Red
 import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.White
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.MONEY_SYMBOL
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.STEPPER_BUTTON_FONT_SIZE
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.STEPPER_BUTTON_HEIGHT
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.STEPPER_BUTTON_MIN_FONT_SIZE
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.STEPPER_BUTTON_SHAPE
+import com.p4r4d0x.hegemonytaxes.presenter.ui.utils.UiConstants.STEPPER_ICON_SIZE
 
-/**
- * Tipo de valor que maneja [ValueStepperCard].
- */
-sealed interface StepperType {
-    val min: Int
-    val max: Int
-
-    /** Valor numérico acotado entre [min] y [max] (ambos incluidos). */
-    data class Numeric(override val min: Int, override val max: Int) : StepperType {
-        init {
-            require(min <= max) { "min ($min) must be <= max ($max)" }
-        }
-    }
-
-    /**
-     * Dinero: sin máximo. [quickIncrements] se muestran como chips (+10, +50...)
-     * que suman directamente al valor actual.
-     */
-    data class Money(
-        val quickIncrements: List<Int> = listOf(10, 50, 100),
-        override val min: Int = 0
-    ) : StepperType {
-        override val max: Int = Int.MAX_VALUE
-    }
-}
-
-private const val MONEY_SYMBOL = "₳"
-
-private fun StepperType.clamp(value: Long): Int = value.coerceIn(min.toLong(), max.toLong()).toInt()
-
-/**
- * Stepper genérico dentro de una card: − valor +.
- * El valor se puede tocar para escribirlo con el teclado numérico.
- */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ValueStepperCard(
     modifier: Modifier = Modifier,
@@ -114,8 +88,7 @@ fun ValueStepperCard(
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = MidDarkGrey),
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.6f))
+        colors = CardDefaults.cardColors(containerColor = MidDarkGrey)
     ) {
         Column(
             modifier = Modifier
@@ -160,26 +133,44 @@ fun ValueStepperCard(
             }
             if (type is StepperType.Money && type.quickIncrements.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    itemVerticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     type.quickIncrements.forEach { increment ->
-                        SuggestionChip(
-                            onClick = { update(value.toLong() + increment) },
-                            label = { Text("+$increment", fontWeight = FontWeight.Bold) },
-                            border = BorderStroke(1.dp, accentColor),
-                            colors = SuggestionChipDefaults.suggestionChipColors(
-                                containerColor = DarkGrey,
-                                labelColor = White
+                        StepperActionButton(
+                            modifier = Modifier.weight(1f),
+                            accentColor = accentColor,
+                            onClick = { update(value.toLong() + increment) }
+                        ) { contentColor ->
+                            BasicText(
+                                text = "+$increment",
+                                maxLines = 1,
+                                softWrap = false,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = contentColor,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                autoSize = TextAutoSize.StepBased(
+                                    minFontSize = STEPPER_BUTTON_MIN_FONT_SIZE,
+                                    maxFontSize = STEPPER_BUTTON_FONT_SIZE
+                                )
                             )
+                        }
+                    }
+                    StepperActionButton(
+                        modifier = Modifier.weight(1f),
+                        enabled = value != type.min,
+                        accentColor = accentColor,
+                        onClick = { onValueChange(type.min) }
+                    ) { contentColor ->
+                        Icon(
+                            imageVector = Icons.Filled.RestartAlt,
+                            contentDescription = "Reset",
+                            tint = contentColor,
+                            modifier = Modifier.size(STEPPER_ICON_SIZE)
                         )
                     }
-                    ResetButton(
-                        enabled = value != type.min,
-                        accentColor = accentColor
-                    ) { onValueChange(type.min) }
                 }
             }
         }
@@ -187,22 +178,27 @@ fun ValueStepperCard(
 }
 
 @Composable
-private fun ResetButton(
-    enabled: Boolean,
+private fun StepperActionButton(
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     accentColor: Color,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    content: @Composable (contentColor: Color) -> Unit
 ) {
-    OutlinedIconButton(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.size(36.dp),
-        border = BorderStroke(1.dp, if (enabled) accentColor else accentColor.copy(alpha = 0.3f))
+    Box(
+        modifier = modifier
+            .height(STEPPER_BUTTON_HEIGHT)
+            .clip(STEPPER_BUTTON_SHAPE)
+            .background(DarkGrey)
+            .border(
+                BorderStroke(1.5.dp, if (enabled) accentColor else accentColor.copy(alpha = 0.3f)),
+                STEPPER_BUTTON_SHAPE
+            )
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = Icons.Filled.RestartAlt,
-            contentDescription = "Reset",
-            tint = if (enabled) White else White.copy(alpha = 0.3f)
-        )
+        content(if (enabled) White else White.copy(alpha = 0.3f))
     }
 }
 
@@ -213,16 +209,17 @@ private fun StepButton(
     isIncrement: Boolean,
     onClick: () -> Unit
 ) {
-    OutlinedIconButton(
-        onClick = onClick,
+    StepperActionButton(
+        modifier = Modifier.width(STEPPER_BUTTON_HEIGHT),
         enabled = enabled,
-        modifier = Modifier.size(48.dp),
-        border = BorderStroke(2.dp, if (enabled) accentColor else accentColor.copy(alpha = 0.3f))
-    ) {
+        accentColor = accentColor,
+        onClick = onClick
+    ) { contentColor ->
         Icon(
             imageVector = if (isIncrement) Icons.Filled.Add else Icons.Filled.Remove,
             contentDescription = if (isIncrement) "+" else "-",
-            tint = if (enabled) White else White.copy(alpha = 0.3f)
+            tint = contentColor,
+            modifier = Modifier.size(STEPPER_ICON_SIZE)
         )
     }
 }
@@ -316,7 +313,7 @@ private fun ValueStepperCardMoneyPreview() {
         modifier = Modifier.padding(16.dp),
         label = "Revenue",
         value = value,
-        type = StepperType.Money(quickIncrements = listOf(10, 50, 100)),
+        type = StepperType.Money(),
         accentColor = Blue
     ) { value = it }
 }

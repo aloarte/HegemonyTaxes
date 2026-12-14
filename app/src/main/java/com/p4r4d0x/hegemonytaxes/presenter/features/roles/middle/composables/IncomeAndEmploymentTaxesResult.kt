@@ -42,7 +42,7 @@ internal fun IncomeAndEmploymentTaxesResult(uiState: UiState, accentColor: Color
                         false
                     )
                 ),
-                highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE, accentColor),
+                highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE),
                 regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
             )
         }

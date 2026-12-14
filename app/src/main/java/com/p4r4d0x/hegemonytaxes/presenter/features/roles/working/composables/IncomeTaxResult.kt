@@ -26,7 +26,7 @@ internal fun IncomeTaxResult(uiState: UiState, accentColor: Color) {
                     MultipleText(animatedAmount(taxes.incomeTaxResult), true),
                     MultipleText(stringResource(R.string.working_class_screen_tax_result2), false),
                 ),
-                highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE, accentColor),
+                highlightedStyle = Utils.getHighlightedSpanStyle(DESCRIPTION_TEXT_SIZE),
                 regularStyle = Utils.getBoldSpanStyle(DESCRIPTION_TEXT_SIZE)
             )
         }

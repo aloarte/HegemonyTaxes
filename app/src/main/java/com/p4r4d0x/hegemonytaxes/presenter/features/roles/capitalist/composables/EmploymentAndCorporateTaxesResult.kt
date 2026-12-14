@@ -44,7 +44,7 @@ internal fun EmploymentAndCorporateTaxesResult(uiState: UiState, accentColor: Co
                         false
                     )
                 ),
-                highlightedStyle = Utils.getHighlightedSpanStyle(16.sp, accentColor),
+                highlightedStyle = Utils.getHighlightedSpanStyle(16.sp),
                 regularStyle = Utils.getBoldSpanStyle(16.sp)
             )
         }
