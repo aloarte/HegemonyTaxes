@@ -56,6 +56,9 @@
 
     <string name="tax_row_tax_multiplier">Tax Multiplier</string>
     <string name="tax_row_income_tax">Income Tax</string>
+    <string name="tax_indicator_multiplier_description">Depends on the Taxation policy and on the Healthcare and Education policies. The Middle Class and the Capitalist Class pay it for each company they own (Employment Tax).</string>
+    <string name="tax_indicator_income_tax_description">Amount paid for each worker. It depends on the Labor Market and Taxation policies. The Working Class pays it per population and the Middle Class for each company of others where they have workers.</string>
+    <string name="tax_indicator_involved_policies">Current policies: %1$s</string>
     <string name="tax_multiplier_income_tax">Tax Multiplier: %d \nIncome Tax: %d</string>
 
     <string name="pick_roles_row_pick_roles">Pick roles</string>

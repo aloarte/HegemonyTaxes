@@ -32,7 +32,6 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.common.AutoCalculateTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.common.RoleTitleSection
 import com.p4r4d0x.hegemonytaxes.presenter.common.ScrollToResultOnUpdate
-import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.common.ValueStepperCard
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.IncomeAndEmploymentTaxesResult
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.middle.composables.MiddleClassTaxesDescription
@@ -69,7 +68,6 @@ fun MiddleClassScreenScrollable(
                 .background(DarkGrey),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            TaxSubToolbar(uiState)
             Divider(thickness = 10.dp, color = Color.Transparent)
             LazyColumn(
                 state = listState,

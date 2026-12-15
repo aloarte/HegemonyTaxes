@@ -46,6 +46,9 @@ import com.p4r4d0x.hegemonytaxes.presenter.ui.theme.Orange
 import androidx.compose.ui.tooling.preview.Preview
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.TopAppBar
+import com.p4r4d0x.hegemonytaxes.presenter.common.indicators.TaxIndicatorChips
+import com.p4r4d0x.hegemonytaxes.presenter.common.indicators.getTaxIndicators
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,38 +61,64 @@ fun HegemonyTopAppBar(
     var showBottomSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
 
+    // Dentro (selector y roles) la toolbar muestra los chips de impuestos.
+    val isInsideRoles = !uiState.displayTitleOnAppBar
+
+    val backButton: @Composable () -> Unit = {
+        if (isInsideRoles) {
+            IconButton(onClick = onBackPressed) {
+                Icon(
+                    imageVector = Icons.Filled.ArrowBack,
+                    contentDescription = "Localized description"
+                )
+            }
+        }
+    }
+    val helpButton: @Composable () -> Unit = {
+        IconButton(onClick = {
+            showBottomSheet = true
+        }) {
+            Icon(
+                imageVector = Icons.Filled.HelpOutline,
+                contentDescription = "Help"
+            )
+        }
+    }
+
     Scaffold(
         modifier = Modifier
             .statusBarsPadding()
             .background(Orange),
         topBar = {
-            CenterAlignedTopAppBar(
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Orange,
-                    titleContentColor = DarkGrey,
-                ),
-                title = { AppBarTitle() },
-                navigationIcon = {
-                    if (!uiState.displayTitleOnAppBar) {
-                        IconButton(onClick = onBackPressed) {
-                            Icon(
-                                imageVector = Icons.Filled.ArrowBack,
-                                contentDescription = "Localized description"
-                            )
-                        }
-                    }
-                },
-                actions = {
-                    IconButton(onClick = {
-                        showBottomSheet = true
-                    }) {
-                        Icon(
-                            imageVector = Icons.Filled.HelpOutline,
-                            contentDescription = "Help"
+            if (isInsideRoles) {
+                TopAppBar(
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Orange,
+                        titleContentColor = DarkGrey,
+                        navigationIconContentColor = DarkGrey,
+                        actionIconContentColor = DarkGrey
+                    ),
+                    title = { AppBarTitle() },
+                    navigationIcon = backButton,
+                    actions = {
+                        TaxIndicatorChips(
+                            indicators = uiState.getTaxIndicators(),
+                            modifier = Modifier.padding(end = 4.dp)
                         )
+                        helpButton()
                     }
-                }
-            )
+                )
+            } else {
+                CenterAlignedTopAppBar(
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = Orange,
+                        titleContentColor = DarkGrey,
+                    ),
+                    title = { AppBarTitle() },
+                    navigationIcon = backButton,
+                    actions = { helpButton() }
+                )
+            }
         },
     ) { innerPadding ->
         content(innerPadding)
@@ -143,13 +172,13 @@ fun HegemonyTopAppBar(
 }
 
 @Composable
-fun AppBarTitle() {
+fun AppBarTitle(text: String = "HEGEMONY TAXES") {
     Column(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
             maxLines = 1,
-            text = "HEGEMONY TAXES",
+            text = text,
             fontSize = 16.sp,
             style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
@@ -162,6 +191,17 @@ fun AppBarTitle() {
 @Composable
 private fun HegemonyTopAppBarPreview() {
     HegemonyTopAppBar(uiState = PreviewData.uiState, onBackPressed = {}) { padding ->
+        Box(modifier = Modifier.padding(padding))
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
+@Composable
+private fun HegemonyTopAppBarInsideRolesPreview() {
+    HegemonyTopAppBar(
+        uiState = PreviewData.uiState.copy(displayTitleOnAppBar = false),
+        onBackPressed = {}
+    ) { padding ->
         Box(modifier = Modifier.padding(padding))
     }
 }

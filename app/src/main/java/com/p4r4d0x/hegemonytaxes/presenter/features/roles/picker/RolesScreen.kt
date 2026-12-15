@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.p4r4d0x.hegemonytaxes.domain_data.model.HegemonyRole
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
-import com.p4r4d0x.hegemonytaxes.presenter.common.TaxSubToolbar
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker.composables.RoleSection
 import com.p4r4d0x.hegemonytaxes.presenter.features.roles.picker.composables.RolesDescription
 import com.p4r4d0x.hegemonytaxes.presenter.ui.preview.PreviewData
@@ -38,7 +37,6 @@ fun RolesScreenScrollable(
                 .fillMaxWidth()
                 .background(DarkGrey)
         ) {
-            TaxSubToolbar(uiState)
             LazyColumn(
                 modifier = Modifier
                     .fillMaxHeight()
