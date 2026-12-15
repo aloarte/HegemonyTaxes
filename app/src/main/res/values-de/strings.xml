@@ -56,6 +56,9 @@
 
     <string name="tax_row_tax_multiplier">Steuermultiplikator</string>
     <string name="tax_row_income_tax">Einkommensteuer</string>
+    <string name="tax_indicator_multiplier_description">Hängt von der Steuerpolitik sowie von der Gesundheits- und der Bildungspolitik ab. Die Mittelschicht und die Kapitalisten zahlen ihn für jedes eigene Unternehmen (Beschäftigungssteuer).</string>
+    <string name="tax_indicator_income_tax_description">Betrag, der pro Arbeiter gezahlt wird. Hängt von der Arbeitsmarkt- und der Steuerpolitik ab. Die Arbeiterklasse zahlt sie pro Bevölkerung, die Mittelschicht für jedes fremde Unternehmen, in dem sie Arbeiter hat.</string>
+    <string name="tax_indicator_involved_policies">Aktuelle Politiken: %1$s</string>
     <string name="tax_multiplier_income_tax">Steuermultiplikator: %d \nEinkommensteuer: %d</string>
 
     <string name="pick_roles_row_pick_roles">Klassen auswählen</string>

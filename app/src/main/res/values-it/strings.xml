@@ -54,6 +54,9 @@
 
     <string name="tax_row_tax_multiplier">Moltiplicatore Tasse</string>
     <string name="tax_row_income_tax">Tassa sul Reddito</string>
+    <string name="tax_indicator_multiplier_description">Dipende dalla politica Fiscale e dalle politiche di Sanità e Istruzione. La classe media e quella capitalista la pagano per ogni azienda propria (Tassa sull\'Impiego).</string>
+    <string name="tax_indicator_income_tax_description">Importo pagato per ogni lavoratore. Dipende dalle politiche di Mercato del Lavoro e Fiscale. La classe operaia la paga per la sua popolazione e la classe media per ogni azienda altrui in cui ha lavoratori.</string>
+    <string name="tax_indicator_involved_policies">Politiche attuali: %1$s</string>
     <string name="tax_multiplier_income_tax">Moltiplicatore Tasse: %d \nTassa sul Reddito: %d</string>
 
     <string name="pick_roles_row_pick_roles">Scegli i ruoli</string>

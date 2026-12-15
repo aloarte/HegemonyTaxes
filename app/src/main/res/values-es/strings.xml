@@ -50,6 +50,9 @@
 
     <string name="tax_row_tax_multiplier">Multiplicador Impositivo</string>
     <string name="tax_row_income_tax">Impuesto sobre la Renta</string>
+    <string name="tax_indicator_multiplier_description">Depende de la política de Fiscalidad y de las de Sanidad y Educación. La clase media y la capitalista lo pagan por cada empresa propia (Impuesto al Empleo).</string>
+    <string name="tax_indicator_income_tax_description">Cantidad que se paga por cada trabajador. Depende de las políticas de Mercado Laboral y Fiscalidad. La clase obrera lo paga por su población y la clase media por cada empresa ajena en la que tiene trabajadores.</string>
+    <string name="tax_indicator_involved_policies">Políticas actuales: %1$s</string>
     <string name="tax_multiplier_income_tax">Multiplicador Impositivo: %d \nImp. sobre la Renta: %d</string>
 
     <string name="pick_roles_row_pick_roles">Selecciona tu rol</string>
