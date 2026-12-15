@@ -60,10 +60,7 @@ fun HegemonyTopAppBar(
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
-
-    // Dentro (selector y roles) la toolbar muestra los chips de impuestos.
     val isInsideRoles = !uiState.displayTitleOnAppBar
-
     val backButton: @Composable () -> Unit = {
         if (isInsideRoles) {
             IconButton(onClick = onBackPressed) {
