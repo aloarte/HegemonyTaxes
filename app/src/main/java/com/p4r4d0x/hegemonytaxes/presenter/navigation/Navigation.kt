@@ -1,7 +1,6 @@
 package com.p4r4d0x.hegemonytaxes.presenter.navigation
 
 import android.content.SharedPreferences
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.padding
@@ -22,9 +21,7 @@ import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.ClearTaxes
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.GoPickRole
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.GoPolicySelector
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.GoRole
-import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.GoScreen
 import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.GoWelcome
-import com.p4r4d0x.hegemonytaxes.presenter.UiEvent.UpdateTitleVisibility
 import com.p4r4d0x.hegemonytaxes.presenter.UiState
 import com.p4r4d0x.hegemonytaxes.presenter.navigation.Screen.CapitalistClassScreen
 import com.p4r4d0x.hegemonytaxes.presenter.navigation.Screen.MiddleClassScreen
@@ -57,45 +54,25 @@ fun NavigationComponent(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    val handleBackAction: () -> Unit = {
-        when (currentRoute) {
-            PoliciesScreen.route -> {
-                // Do nothing
-            }
-
-            RoleSelectorScreen.route -> {
-                onEventTriggered.invoke(UpdateTitleVisibility(true))
-                navController.navigate(PoliciesScreen.route)
-            }
-
-            WorkingClassScreen.route,
-            MiddleClassScreen.route,
-            CapitalistClassScreen.route,
-            StateScreen.route -> {
-                onEventTriggered.invoke(UpdateTitleVisibility(false))
-                navController.popBackStack()
-            }
-
-            else -> {
-                navController.popBackStack()
-            }
-        }
-    }
-
     HegemonyTopAppBar(
         uiState = uiState,
-        onBackPressed = handleBackAction
-    ) { paddingValues ->
-        BackHandler {
-            handleBackAction()
+        isInsideRoles = isInsideRoles(currentRoute),
+        onBackPressed = {
+            //A quick double tap must never pop the root screen
+            if (navController.previousBackStackEntry != null) {
+                navController.popBackStack()
+            }
         }
+    ) { paddingValues ->
         NavHost(
             navController = navController,
             startDestination = getStartDestination(preferences),
             enterTransition = { EnterTransition.None },
             exitTransition = { ExitTransition.None },
             popEnterTransition = { EnterTransition.None },
-            popExitTransition = { ExitTransition.None }
+            popExitTransition = { ExitTransition.None },
+            predictivePopEnterTransition = { EnterTransition.None },
+            predictivePopExitTransition = { ExitTransition.None }
         ) {
             composable(route = WelcomeScreen.route) {
                 WelcomeScreen(
@@ -159,31 +136,48 @@ fun getStartDestination(preferences: SharedPreferences) =
         WelcomeScreen.route
     }
 
+/** The back arrow and the tax chips are displayed only in the role selector and the role screens */
+fun isInsideRoles(route: String?) = when (route) {
+    RoleSelectorScreen.route,
+    WorkingClassScreen.route,
+    MiddleClassScreen.route,
+    CapitalistClassScreen.route,
+    StateScreen.route -> true
+
+    else -> false
+}
+
 fun manageNavigationEvent(
     event: UiEvent,
     navController: NavHostController,
     onEventTriggered: (UiEvent) -> Unit
 ) {
-    if (event is GoScreen) {
-        onEventTriggered.invoke(UpdateTitleVisibility(event.displayTitle))
-    }
-
     when (event) {
-        GoWelcome -> navController.navigate(WelcomeScreen.route)
-        GoPolicySelector -> navController.navigate(PoliciesScreen.route)
-        GoPickRole -> navController.navigate(RoleSelectorScreen.route)
+        GoWelcome -> navController.navigateAsRoot(WelcomeScreen.route)
+        GoPolicySelector -> navController.navigateAsRoot(PoliciesScreen.route)
+        GoPickRole -> navController.navigate(RoleSelectorScreen.route) { launchSingleTop = true }
         is GoRole -> {
             onEventTriggered(ClearTaxes)
             when (event.role) {
-                WorkingClass -> navController.navigate(WorkingClassScreen.route)
-                MiddleClass -> navController.navigate(MiddleClassScreen.route)
-                CapitalistClass -> navController.navigate(CapitalistClassScreen.route)
-                State -> navController.navigate(StateScreen.route)
+                WorkingClass -> navController.navigateToRole(WorkingClassScreen.route)
+                MiddleClass -> navController.navigateToRole(MiddleClassScreen.route)
+                CapitalistClass -> navController.navigateToRole(CapitalistClassScreen.route)
+                State -> navController.navigateToRole(StateScreen.route)
             }
         }
 
         else -> onEventTriggered.invoke(event)
     }
+}
 
+/** Navigates leaving the destination as the only screen in the back stack */
+private fun NavHostController.navigateAsRoot(route: String) = navigate(route) {
+    popUpTo(graph.id) { inclusive = true }
+    launchSingleTop = true
+}
 
+/** Navigates to a role keeping always the role selector right below it */
+private fun NavHostController.navigateToRole(route: String) = navigate(route) {
+    popUpTo(RoleSelectorScreen.route)
+    launchSingleTop = true
 }

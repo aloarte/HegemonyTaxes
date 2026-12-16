@@ -18,7 +18,6 @@ import com.p4r4d0x.hegemonytaxes.presenter.main.MainAction.FetchPolicies
 import com.p4r4d0x.hegemonytaxes.presenter.main.MainAction.ResetPolicies
 import com.p4r4d0x.hegemonytaxes.presenter.main.MainAction.UpdatePolicy
 import com.p4r4d0x.hegemonytaxes.presenter.main.MainAction.UpdateSelection
-import com.p4r4d0x.hegemonytaxes.presenter.main.MainAction.UpdateTitleVisibility
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -50,7 +49,6 @@ class MainViewModel @Inject constructor(
 
             ClearTaxes -> clearTaxesResult()
             is UpdateSelection -> updateSelection(action.roleData)
-            is UpdateTitleVisibility -> updateTitleVisibility(action.show)
         }
     }
 
@@ -115,12 +113,6 @@ class MainViewModel @Inject constructor(
             is WorkingClassInputs -> _state.update {
                 it.copy(wcSelection = roleData)
             }
-        }
-    }
-
-    private fun updateTitleVisibility(show: Boolean) {
-        _state.update {
-            it.copy(displayTitleOnAppBar = show)
         }
     }
 }

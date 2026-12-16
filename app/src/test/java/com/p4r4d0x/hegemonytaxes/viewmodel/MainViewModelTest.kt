@@ -230,25 +230,6 @@ class MainViewModelTest {
             Assert.assertEquals(selection, viewModel.state.first().wcSelection)
         }
 
-    @Test
-    fun `GIVEN initial state WHEN update title visibility action triggered THEN display title state updated`() =
-        coroutinesTestRule.runTest {
-            // GIVEN
-            mockAndCallFetchPolicies()
-
-            // WHEN
-            viewModel.onAction(MainAction.UpdateTitleVisibility(false))
-
-            // THEN
-            Assert.assertFalse(viewModel.state.first().displayTitleOnAppBar)
-
-            // WHEN
-            viewModel.onAction(MainAction.UpdateTitleVisibility(true))
-
-            // THEN
-            Assert.assertTrue(viewModel.state.first().displayTitleOnAppBar)
-        }
-
     private fun mockAndCallFetchPolicies() {
         every { policiesRepository.fetchPolicies() } returns policies
         mockGetTaxes(1, 4, PolicyState.A)

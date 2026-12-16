@@ -55,12 +55,12 @@ import com.p4r4d0x.hegemonytaxes.presenter.common.indicators.getTaxIndicators
 @Composable
 fun HegemonyTopAppBar(
     uiState: UiState,
+    isInsideRoles: Boolean,
     onBackPressed: () -> Unit,
     content: @Composable (PaddingValues) -> Unit
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
-    val isInsideRoles = !uiState.displayTitleOnAppBar
     val backButton: @Composable () -> Unit = {
         if (isInsideRoles) {
             IconButton(onClick = onBackPressed) {
@@ -187,7 +187,11 @@ fun AppBarTitle(text: String = "HEGEMONY TAXES") {
 @Preview(showBackground = true, backgroundColor = PreviewData.PREVIEW_BACKGROUND)
 @Composable
 private fun HegemonyTopAppBarPreview() {
-    HegemonyTopAppBar(uiState = PreviewData.uiState, onBackPressed = {}) { padding ->
+    HegemonyTopAppBar(
+        uiState = PreviewData.uiState,
+        isInsideRoles = false,
+        onBackPressed = {}
+    ) { padding ->
         Box(modifier = Modifier.padding(padding))
     }
 }
@@ -196,7 +200,8 @@ private fun HegemonyTopAppBarPreview() {
 @Composable
 private fun HegemonyTopAppBarInsideRolesPreview() {
     HegemonyTopAppBar(
-        uiState = PreviewData.uiState.copy(displayTitleOnAppBar = false),
+        uiState = PreviewData.uiState,
+        isInsideRoles = true,
         onBackPressed = {}
     ) { padding ->
         Box(modifier = Modifier.padding(padding))

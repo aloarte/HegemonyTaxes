@@ -9,26 +9,24 @@ sealed interface UiEvent {
 
     data class UpdatePolicy(val policy: PolicyData) : UiEvent
 
-    abstract class GoScreen(val displayTitle:Boolean): UiEvent
+    abstract class GoScreen : UiEvent
 
     abstract class UiAction: UiEvent
 
 
-    object GoWelcome : GoScreen(true)
+    object GoWelcome : GoScreen()
 
-    object GoPolicySelector : GoScreen(true)
+    object GoPolicySelector : GoScreen()
 
-    object GoPickRole : GoScreen(false)
+    object GoPickRole : GoScreen()
 
-    class GoRole(val role: HegemonyRole) : GoScreen(false)
+    class GoRole(val role: HegemonyRole) : GoScreen()
 
     class CalculateTaxes(val roleData: RoleInputs) : UiAction()
 
     object ClearTaxes : UiAction()
 
     object ResetPolicies : UiAction()
-
-    class UpdateTitleVisibility(val show:Boolean) : UiAction()
 
 
 }
