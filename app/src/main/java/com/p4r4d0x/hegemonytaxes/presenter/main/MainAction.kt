@@ -10,5 +10,4 @@ sealed interface MainAction {
     data class CalculateTaxes(val roleData: RoleInputs) : MainAction
     object ClearTaxes : MainAction
     data class UpdateSelection(val roleData: RoleInputs) : MainAction
-    data class UpdateTitleVisibility(val show: Boolean) : MainAction
 }
